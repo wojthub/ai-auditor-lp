@@ -69,7 +69,7 @@ export default function Showcase() {
             openLabel: 'Otwórz w nowej karcie',
             tapLabel: 'Dotknij, aby przeglądać',
             pending: !report.settled,
-            badge: 'Interaktywny raport',
+            badge: 'Interaktywny audyt',
             loadingLabel: 'Wczytywanie raportu…',
           }}
         />

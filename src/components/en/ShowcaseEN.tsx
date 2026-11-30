@@ -68,7 +68,7 @@ export default function ShowcaseEN() {
             openLabel: 'Open in a new tab',
             tapLabel: 'Tap to explore',
             pending: !report.settled,
-            badge: 'Interactive report',
+            badge: 'Interactive audit',
             loadingLabel: 'Loading report…',
           }}
         />

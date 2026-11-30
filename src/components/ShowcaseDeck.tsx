@@ -51,7 +51,7 @@ type Props = {
     tapLabel: string;
     /** Odpowiedz panelu jeszcze nie przyszla (adres ramki nieznany). */
     pending: boolean;
-    /** Plakietka nad urzadzeniem, gdy raport dziala („Interaktywny raport”). */
+    /** Plakietka nad urzadzeniem, gdy raport dziala („Interaktywny audyt”). */
     badge: string;
     /** Napis na szkielecie, zanim raport sie wczyta (desktop). */
     loadingLabel: string;
@@ -805,13 +805,13 @@ export default function ShowcaseDeck({ slides, startIndex = 0, regionLabel, prev
           gap: 8px;
           padding: 6px 14px;
           border-radius: 999px;
-          background: #0b7983;
-          color: #ffffff;
+          background: #ffffff;
+          border: 1.5px solid #0b7983;
+          color: #0b7983;
           font-size: 13px;
           font-weight: 600;
           letter-spacing: -0.01em;
           white-space: nowrap;
-          box-shadow: 0 8px 20px rgba(11,121,131,0.28);
           animation: deck-badge-in 0.35s ease-out;
         }
         @keyframes deck-badge-in { from { opacity: 0; translate: -50% 6px; } }
@@ -819,12 +819,12 @@ export default function ShowcaseDeck({ slides, startIndex = 0, regionLabel, prev
           width: 7px;
           height: 7px;
           border-radius: 999px;
-          background: #7ff0c4;
+          background: #0b7983;
           animation: deck-pulse 1.8s ease-out infinite;
         }
         @keyframes deck-pulse {
-          from { box-shadow: 0 0 0 0 rgba(127,240,196,0.7); }
-          to { box-shadow: 0 0 0 7px rgba(127,240,196,0); }
+          from { box-shadow: 0 0 0 0 rgba(11,121,131,0.45); }
+          to { box-shadow: 0 0 0 7px rgba(11,121,131,0); }
         }
         @media (prefers-reduced-motion: reduce) {
           .deck-skeleton .sk, .deck-skeleton .sk-spinner, .deck-live-badge, .deck-live-badge-dot { animation: none; }
