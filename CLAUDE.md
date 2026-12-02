@@ -216,6 +216,14 @@ ai-auditor-lp/
 Nowa statyczna podstrona = para w `STATIC_PAIRS` ([src/lib/languageSwitch.ts](src/lib/languageSwitch.ts)):
 z niej biorą się przełącznik języka, hreflangi (`alternatesFor`) i wpis w sitemapie.
 
+### Case study (`/case-studies`, `/pl/case-study`, szablon od 2026-12-01)
+
+Historie klientów z liczbami przed/po. Mechanika jak przy narzędziach: dane w `src/data/case-studies-{pl,en}.ts`, typy, etykiety i pary slugów w `src/data/case-study-types.ts` (`CASE_STUDY_SLUG_PAIRS`), szablon [CaseStudyPage.tsx](src/components/CaseStudyPage.tsx) (komponent serwerowy, `reveal`), hub [CaseStudiesHub.tsx](src/components/CaseStudiesHub.tsx), metadane i JSON-LD (`BreadcrumbList` + `Article` + opcjonalnie `FAQPage`) w [lib/caseStudySeo.ts](src/lib/caseStudySeo.ts). Sekcje: hero z KPI i kartą faktów → Wyzwanie → Wdrożenie (kroki) → Wyniki (tabela przed/po/zmiana + źródło pomiaru + cytat) → Wnioski → FAQ (opcjonalne) → CTA rejestracji + pozostałe case study.
+- **Nowy wpis = obiekt PL + lustro EN + para w `CASE_STUDY_SLUG_PAIRS`.** Case study wychodzi w obu językach naraz (`HAS_CASE_STUDIES` liczy opublikowane pary). Grafiki (logo, zdjęcie do cytatu) w `public/case-studies/`.
+- **Drafty (`draft: true`)** renderują się tylko w `npm run dev`; w buildzie ścieżka powstaje (static export odrzuca puste `[slug]`), ale strona woła `notFound()`. Szablon z placeholderami: `/pl/case-study/przyklad` i `/case-studies/example`.
+- **Pusty dział:** hub ma `noindex`, wypada z sitemapy i nie ma linku w menu ani stopce. Link dodać razem z pierwszym opublikowanym wpisem.
+- Dane klienta, liczby i cytat tylko za zgodą klienta (ta sama zasada co przy `SocialProof`).
+
 ### Zakładka API (`/api` i `/pl/api`)
 
 Podstrona dla programistów: opis publicznego API v1 aplikacji + dwa wyjścia dokumentacji —

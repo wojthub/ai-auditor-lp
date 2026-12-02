@@ -11,6 +11,7 @@
 import { DIMENSION_SLUG_PAIRS } from '@/data/dimension-types';
 import { TOOL_SLUG_PAIRS } from '@/data/tool-types';
 import { BLOG_SLUG_PAIRS } from '@/data/blog';
+import { CASE_STUDY_SLUG_PAIRS } from '@/data/case-study-types';
 
 export const SITE = 'https://citationone.com';
 
@@ -24,6 +25,7 @@ export const STATIC_PAIRS: ReadonlyArray<readonly [en: string, pl: string]> = [
   ['/changelog', '/pl/changelog'],
   ['/blog', '/pl/blog'],
   ['/mcp', '/pl/mcp'],
+  ['/case-studies', '/pl/case-study'],
 ];
 
 const PAIRS: ReadonlyArray<readonly [en: string, pl: string]> = [
@@ -31,6 +33,9 @@ const PAIRS: ReadonlyArray<readonly [en: string, pl: string]> = [
   ...DIMENSION_SLUG_PAIRS.map(({ en, pl }) => [`/dimensions/${en}`, `/pl/wymiary/${pl}`] as const),
   ...TOOL_SLUG_PAIRS.map(({ en, pl }) => [`/tools/${en}`, `/pl/narzedzia/${pl}`] as const),
   ...BLOG_SLUG_PAIRS.map(({ en, pl }) => [`/blog/${en}`, `/pl/blog/${pl}`] as const),
+  // Wszystkie pary, takze drafty: przelacznik ma dzialac przy podgladzie szablonu w dev.
+  // Hreflangi case study licza sie osobno (lib/caseStudySeo.ts) i drafty pomijaja.
+  ...CASE_STUDY_SLUG_PAIRS.map(({ en, pl }) => [`/case-studies/${en}`, `/pl/case-study/${pl}`] as const),
 ];
 
 /** `/pricing` → `/pricing`, `/pricing/` → `/pricing`, `` → `/`. */

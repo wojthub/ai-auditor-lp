@@ -6,6 +6,8 @@ import { toolSlugsPl } from '@/data/tools-pl';
 import { toolEnSlugForPl } from '@/data/tool-types';
 import { STATIC_PAIRS } from '@/lib/languageSwitch';
 import { BLOG_POSTS, HAS_BLOG_POSTS } from '@/data/blog';
+import { HAS_CASE_STUDIES, PUBLISHED_CASE_STUDY_PAIRS } from '@/data/case-study-types';
+import { CASE_STUDIES_PL } from '@/data/case-studies-pl';
 
 // Wymagane przy output: 'export' - bez tego build przerywa sie na kolekcji danych trasy.
 export const dynamic = 'force-static';
@@ -79,8 +81,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
 
   // Lista bloga w jezyku bez wpisow nie ma linku w menu, wiec nie zglaszamy jej tez w mapie.
-  const emptyBlog = new Set([!HAS_BLOG_POSTS.en && `${SITE}/blog`, !HAS_BLOG_POSTS.pl && `${SITE}/pl/blog`].filter(Boolean));
+  // Ta sama zasada dla huba case study (noindex, dopoki nie ma opublikowanego wpisu).
+  const emptyBlog = new Set([
+    !HAS_BLOG_POSTS.en && `${SITE}/blog`,
+    !HAS_BLOG_POSTS.pl && `${SITE}/pl/blog`,
+    !HAS_CASE_STUDIES.en && `${SITE}/case-studies`,
+    !HAS_CASE_STUDIES.pl && `${SITE}/pl/case-study`,
+  ].filter(Boolean));
   const visibleStatic = staticEntries.filter((e) => !emptyBlog.has(e.url));
 
-  return [...visibleStatic, ...dimensionEntries, ...toolEntries, ...orphanEn, ...blogEntries];
+  // Case study: tylko opublikowane pary (drafty maja w buildzie 404 z noindex).
+  const caseStudyEntries: MetadataRoute.Sitemap = PUBLISHED_CASE_STUDY_PAIRS.flatMap(({ en, pl }) => {
+    const cs = CASE_STUDIES_PL[pl];
+    const modified = cs ? new Date(`${cs.updated ?? cs.published}T00:00:00Z`) : lastModified;
+    const languages = { en: `${SITE}/case-studies/${en}`, pl: `${SITE}/pl/case-study/${pl}` };
+    return [
+      { url: languages.en, lastModified: modified, priority: 0.7, alternates: { languages } },
+      { url: languages.pl, lastModified: modified, priority: 0.7, alternates: { languages } },
+    ];
+  });
+
+  return [...visibleStatic, ...dimensionEntries, ...toolEntries, ...orphanEn, ...blogEntries, ...caseStudyEntries];
 }
