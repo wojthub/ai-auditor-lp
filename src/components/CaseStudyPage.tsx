@@ -31,6 +31,14 @@ function H2({ children }: { children: ReactNode }) {
   );
 }
 
+/** Pogrubia wyrazenia z `cs.bold` (nazwa klienta, domena) w akapitach tekstu. */
+function emphasize(text: string, terms?: string[]): ReactNode {
+  if (!terms || terms.length === 0) return text;
+  const esc = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const parts = text.split(new RegExp(`(${esc.join('|')})`, 'g'));
+  return parts.map((p, i) => (terms.includes(p) ? <strong key={i} style={{ fontWeight: 700, color: '#0d0d12' }}>{p}</strong> : p));
+}
+
 function Para({ children }: { children: ReactNode }) {
   return <p style={{ fontSize: 16.5, color: '#36394a', lineHeight: 1.75, margin: '0 0 16px' }}>{children}</p>;
 }
@@ -106,7 +114,7 @@ export default function CaseStudyPage({ cs, others, t }: {
               {cs.heading}
             </h1>
 
-            <p style={{ fontSize: 17.5, color: '#36394a', lineHeight: 1.72, margin: '0 0 30px' }}>{cs.lead}</p>
+            <p style={{ fontSize: 17.5, color: '#36394a', lineHeight: 1.72, margin: '0 0 30px' }}>{emphasize(cs.lead, cs.bold)}</p>
 
             {/* Liczby - najwazniejsza czesc case study, wiec od razu w hero. */}
             <div className="cs-kpis">
@@ -114,13 +122,11 @@ export default function CaseStudyPage({ cs, others, t }: {
                 <div key={k.label} className="cs-kpi" style={{ background: '#f8fafb', border: '1px solid #dfe1e7', borderRadius: 12, padding: '18px 20px' }}>
                   <div className="cs-kpi-value" style={{
                     fontSize: 'clamp(1.6rem, 3.2vw, 2rem)', fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1.1,
-                    background: 'linear-gradient(90deg, #1a3a4a 0%, #0b7983 60%, #0b9aa6 100%)',
-                    WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
-                    display: 'inline-block',
+                    color: '#0b6f78', display: 'inline-block',
                   }}>
                     {k.value}
                   </div>
-                  <div className="cs-kpi-label" style={{ fontSize: 13.5, color: '#666d80', lineHeight: 1.5, marginTop: 6 }}>{k.label}</div>
+                  <div className="cs-kpi-label" style={{ fontSize: 14, color: '#36394a', lineHeight: 1.45, marginTop: 6 }}>{k.label}</div>
                 </div>
               ))}
             </div>
@@ -161,7 +167,7 @@ export default function CaseStudyPage({ cs, others, t }: {
       <Section id={t.ids.challenge} bg="#ffffff">
         <SectionLabel>{t.labelChallenge}</SectionLabel>
         <H2>{cs.challengeHeading}</H2>
-        {cs.challenge.map((p) => <Para key={p.slice(0, 32)}>{p}</Para>)}
+        {cs.challenge.map((p) => <Para key={p.slice(0, 32)}>{emphasize(p, cs.bold)}</Para>)}
       </Section>
 
       {/* WDROZENIE */}
@@ -180,7 +186,7 @@ export default function CaseStudyPage({ cs, others, t }: {
               </span>
               <div>
                 <h3 style={{ fontSize: 16, fontWeight: 700, color: '#0d0d12', letterSpacing: '-0.02em', margin: '2px 0 5px' }}>{step.title}</h3>
-                <p style={{ fontSize: 15, color: '#36394a', lineHeight: 1.65, margin: 0 }}>{step.desc}</p>
+                <p style={{ fontSize: 15, color: '#36394a', lineHeight: 1.65, margin: 0 }}>{emphasize(step.desc, cs.bold)}</p>
               </div>
             </li>
           ))}
@@ -191,7 +197,17 @@ export default function CaseStudyPage({ cs, others, t }: {
       <Section id={t.ids.results} bg="#ffffff">
         <SectionLabel>{t.labelResults}</SectionLabel>
         <H2>{cs.resultsHeading}</H2>
-        {cs.results.map((p) => <Para key={p.slice(0, 32)}>{p}</Para>)}
+        {cs.results.map((p) => <Para key={p.slice(0, 32)}>{emphasize(p, cs.bold)}</Para>)}
+
+        {cs.charts && cs.charts.length > 0 && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 20, margin: '8px 0 28px' }}>
+            {cs.charts.map((c) => (
+              <figure key={c.src} style={{ margin: 0, border: '1px solid #dfe1e7', borderRadius: 10, overflow: 'hidden', background: '#ffffff' }}>
+                <img src={c.src} alt={c.alt} width={c.width} height={c.height} loading="lazy" style={{ display: 'block', width: '100%', height: 'auto' }} />
+              </figure>
+            ))}
+          </div>
+        )}
 
         {cs.metrics && cs.metrics.length > 0 && (
           <div style={{ marginTop: 8 }}>
@@ -325,10 +341,13 @@ export function CaseStudyStyles() {
   return (
     <style>{`
       .cs-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 26px; }
-      /* 3 kolumny, nie auto-fit: przy 5 polach auto-fit dawal 4+1 i samotne pole w drugim rzedzie. */
-      .cs-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 22px; margin: 0; }
-      .cs-facts dt { font-size: 11px; font-weight: 700; color: #818898; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
-      .cs-facts dd { font-size: 14.5px; color: #0d0d12; line-height: 1.5; margin: 0; }
+      /* Karta faktow jako tabelka „etykieta | wartosc" w dwoch kolumnach. Luzna siatka 3 kolumn
+         (etykieta nad wartoscia, bez ramek) byla nieczytelna - nie bylo widac, co do czego nalezy. */
+      .cs-facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; margin: 0; padding: 4px 22px; background: #fff; border: 1px solid #dfe1e7; border-radius: 12px; }
+      .cs-facts > div { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: baseline; padding: 13px 0; border-top: 1px solid #eceff3; }
+      .cs-facts > div:nth-child(-n+2) { border-top: none; }
+      .cs-facts dt { font-size: 13px; font-weight: 600; color: #666d80; margin: 0; }
+      .cs-facts dd { font-size: 15px; color: #0d0d12; line-height: 1.5; margin: 0; }
       .cs-table { width: 100%; border-collapse: collapse; min-width: 520px; }
       .cs-table th { text-align: left; font-size: 11px; font-weight: 700; color: #818898; text-transform: uppercase; letter-spacing: 0.06em; padding: 12px 16px; border-bottom: 1px solid #dfe1e7; background: #f8fafb; white-space: nowrap; }
       .cs-table td { font-size: 14.5px; color: #36394a; line-height: 1.5; padding: 13px 16px; vertical-align: top; border-top: 1px solid #eceff3; }
@@ -337,7 +356,9 @@ export function CaseStudyStyles() {
       .cs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
       @media (max-width: 760px) { .cs-grid { grid-template-columns: 1fr; } }
       @media (max-width: 560px) {
-        .cs-facts { grid-template-columns: 1fr 1fr; }
+        .cs-facts { grid-template-columns: 1fr; padding: 2px 16px; }
+        .cs-facts > div { grid-template-columns: 96px 1fr; gap: 12px; padding: 11px 0; }
+        .cs-facts > div:nth-child(2) { border-top: 1px solid #eceff3; }
         /* Kafelki KPI w poziomie: liczba z lewej, opis z prawej - trzy kafelki jeden pod drugim
            zajmowaly caly pierwszy ekran telefonu. */
         .cs-kpis { gap: 8px; }

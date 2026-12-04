@@ -38,6 +38,14 @@ export interface CaseStudyStep {
   desc: string;
 }
 
+export interface CaseStudyChart {
+  src: string;
+  /** Opis dla czytnikow ekranu - liczby z wykresu slowami. */
+  alt: string;
+  width: number;
+  height: number;
+}
+
 export interface CaseStudyQuote {
   text: string;
   author: string;
@@ -50,6 +58,12 @@ export interface CaseStudyData {
   slug: string;
   /** Wpis widoczny tylko jako podglad szablonu - patrz komentarz na gorze pliku. */
   draft?: boolean;
+  /**
+   * Wpis UKRYTY: jest na produkcji pod swoim adresem (podglad dla klienta przed publikacja),
+   * ale ma noindex, nofollow i na produkcji nie trafia do huba, sekcji „Pozostale”, sitemapy ani hreflangow.
+   * Publikacja = usuniecie flagi + para w CASE_STUDY_SLUG_PAIRS.
+   */
+  hidden?: boolean;
   /** Data publikacji i ostatniej zmiany (YYYY-MM-DD) - do Article w JSON-LD i sitemapy. */
   published: string;
   updated?: string;
@@ -59,6 +73,8 @@ export interface CaseStudyData {
   logo?: string;
   /** Strona klienta - link w karcie faktow. Bez niej sama nazwa. */
   clientUrl?: string;
+  /** Wyrazenia pogrubiane w leadzie i akapitach (np. nazwa klienta, domena). */
+  bold?: string[];
 
   /** <title> i meta description. */
   title: string;
@@ -79,6 +95,8 @@ export interface CaseStudyData {
 
   resultsHeading: string;
   results: string[];
+  /** Wykresy pod akapitami wynikow, nad tabela. Pliki w `public/case-studies/`. */
+  charts?: CaseStudyChart[];
   metrics?: CaseStudyMetricRow[];
   /** Zrodlo i okres pomiaru pod tabela - uczciwie, skad liczby. */
   metricsNote?: string;

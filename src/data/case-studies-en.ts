@@ -78,7 +78,8 @@ export const CASE_STUDIES_EN: Record<string, CaseStudyData> = {
 
 export function caseStudiesEn(): CaseStudyData[] {
   return Object.values(CASE_STUDIES_EN)
-    .filter((c) => SHOW_CASE_STUDY_DRAFTS || !c.draft)
+    // Lokalnie widac wszystko (drafty i ukryte), na produkcji tylko opublikowane.
+    .filter((c) => SHOW_CASE_STUDY_DRAFTS || (!c.draft && !c.hidden))
     .sort((a, b) => b.published.localeCompare(a.published));
 }
 

@@ -76,12 +76,12 @@ export function alternatesFor(pathname: string) {
 /** Adres PL odpowiadajacy biezacej stronie EN. Nieznana sciezka → `/pl`. */
 export function plCounterpart(pathname: string): string {
   const path = normalize(pathname);
-  // Wpis bloga bez tlumaczenia prowadzi na liste wpisow w drugim jezyku, a nie na HP.
-  return PAIRS.find(([en]) => en === path)?.[1] ?? (path.startsWith('/blog/') ? '/pl/blog' : '/pl');
+  // Wpis bloga albo case study bez tlumaczenia prowadzi na liste w drugim jezyku, a nie na HP.
+  return PAIRS.find(([en]) => en === path)?.[1] ?? (path.startsWith('/blog/') ? '/pl/blog' : path.startsWith('/case-studies/') ? '/pl/case-study' : '/pl');
 }
 
 /** Adres EN odpowiadajacy biezacej stronie PL. Nieznana sciezka → `/`. */
 export function enCounterpart(pathname: string): string {
   const path = normalize(pathname);
-  return PAIRS.find(([, pl]) => pl === path)?.[0] ?? (path.startsWith('/pl/blog/') ? '/blog' : '/');
+  return PAIRS.find(([, pl]) => pl === path)?.[0] ?? (path.startsWith('/pl/blog/') ? '/blog' : path.startsWith('/pl/case-study/') ? '/case-studies' : '/');
 }

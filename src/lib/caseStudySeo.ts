@@ -25,7 +25,7 @@ export function caseStudyMetadata(cs: CaseStudyData, t: CaseStudyStrings): Metad
         ? { en: `${SITE}${EN_BASE}/${pair.en}`, pl: `${SITE}${PL_BASE}/${pair.pl}`, 'x-default': `${SITE}${EN_BASE}/${pair.en}` }
         : undefined,
     },
-    ...(cs.draft ? { robots: { index: false, follow: false } } : {}),
+    ...(cs.draft || cs.hidden ? { robots: { index: false, follow: false } } : {}),
   };
 }
 
