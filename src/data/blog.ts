@@ -35,6 +35,54 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    id: 'pozycjonowanie-w-claude',
+    date: '2026-11-11',
+    pl: {
+      slug: 'pozycjonowanie-w-claude',
+      title: 'Jak pozycjonować stronę w Claude? Poradnik',
+      description:
+        'Jak trafić do odpowiedzi Claude? Trzy roboty Anthropic i skutki ich blokady, źródła wyszukiwania Claude, 6 kroków do cytowań i sprawdzanie wizyt w logach.',
+    },
+    en: {
+      slug: 'how-to-rank-in-claude',
+      title: 'How to Rank in Claude: A Guide for Websites',
+      description:
+        'How to get cited in Claude answers, which Anthropic crawlers to allow, where Claude gets search results, 6 steps to citations and how to check server logs.',
+    },
+  },
+  {
+    id: 'jak-byc-widocznym-w-gemini',
+    date: '2026-10-29',
+    pl: {
+      slug: 'jak-byc-widocznym-w-gemini',
+      title: 'Jak być widocznym w Gemini? Poradnik dla stron',
+      description:
+        'Jak trafić do odpowiedzi Gemini? Skąd Gemini bierze źródła, co blokuje Google-Extended, 6 kroków do widoczności i jak ją sprawdzić bez danych z Search Console.',
+    },
+    en: {
+      slug: 'how-to-rank-in-gemini',
+      title: 'How to Rank in Gemini: A Guide for Websites',
+      description:
+        'How to get cited in Gemini answers, where Gemini gets its sources, what Google-Extended blocks, 6 steps and how to check visibility without Search Console.',
+    },
+  },
+  {
+    id: 'jak-pojawic-sie-w-ai-mode',
+    date: '2026-12-01',
+    pl: {
+      slug: 'jak-pojawic-sie-w-ai-mode',
+      title: 'Jak pojawić się w AI Mode? Poradnik dla stron',
+      description:
+        'Jak trafić do źródeł Google AI Mode? 6 kroków, różnice względem AI Overviews, nowy raport AI w Search Console i dane o tym, skąd Tryb AI bierze linki.',
+    },
+    en: {
+      slug: 'how-to-rank-in-ai-mode',
+      title: 'How to Rank in Google AI Mode: A Guide',
+      description:
+        'How to become a source in Google AI Mode with 6 steps, how it differs from AI Overviews, the new AI report in Search Console and data on where it gets links.',
+    },
+  },
+  {
     id: 'dane-strukturalne',
     date: '2026-10-30',
     pl: {

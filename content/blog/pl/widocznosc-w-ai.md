@@ -5,7 +5,7 @@ Najważniejsze informacje w skrócie:
 - **każda platforma AI wybiera źródła po swojemu**, więc wynik z ChatGPT nie mówi nic o AI Overviews i odwrotnie,
 - ręczny test na 10-20 pytaniach klientów to darmowy punkt startu, ale **jeden pomiar to migawka**, bo odpowiedzi AI zmieniają się między kolejnymi pytaniami,
 - **GA4 pokaże ruch z ChatGPT, Perplexity i Copilota** po domenie źródła odesłania,
-- **Google wlicza ruch z AI Overviews i AI Mode do zwykłego raportu w Search Console**, w typie wyszukiwania „Internet”, bez osobnej kategorii,
+- **Search Console ma od czerwca 2026 roku osobny raport ruchu z AI Overviews i AI Mode**, ale obie funkcje łączy w jednych danych, a GA4 nadal ich nie wydziela,
 - Bing Webmaster Tools od lutego 2026 roku ma **raport AI Performance z liczbą cytowań w Microsoft Copilot** - to jedyny taki raport od samego dostawcy wyszukiwarki.
 
 Poradnik jest dla specjalistów SEO i właścicieli serwisów, którzy pracują nad treściami pod odpowiedzi AI i chcą sprawdzić, czy ta praca daje efekt. Metody dzielą się na trzy grupy - **bezpośrednie** (sprawdzanie cytowań w odpowiedziach AI), **analityczne** (ruch z odpowiedzi AI w GA4 i Search Console) i **techniczne** (wizyty robotów AI w logach serwera). Opisujemy, co mierzy każda z nich, czego nie pokaże i ile kosztuje czasu.
@@ -26,7 +26,7 @@ Platformy różnią się też tym, skąd biorą źródła, a od tego zależy, gd
 
 | Platforma | Skąd bierze źródła | Gdzie sprawdzisz cytowania |
 |---|---|---|
-| Google AI Overviews i AI Mode | indeks Google | testy pytań, ruch w Search Console bez podziału |
+| Google AI Overviews i AI Mode | indeks Google | testy pytań, raport funkcji generatywnej AI w Search Console |
 | Gemini | wyszukiwarka Google | testy pytań |
 | ChatGPT | wyszukiwanie OpenAI z robotem OAI-SearchBot i partnerami wyszukiwania | testy pytań, GA4, logi serwera |
 | Perplexity | własny indeks budowany przez PerplexityBot | testy pytań, GA4, logi serwera |
@@ -81,17 +81,17 @@ Ruch z odpowiedzi AI sprawdzisz w Google Analytics 4 po **domenach źródła ode
 
 Linki z ChatGPT często mają też w adresie parametr `utm_source=chatgpt.com`, który GA4 odczytuje jako źródło. OpenAI nie opisuje go w dokumentacji, więc traktuj go jako ułatwienie, a nie gwarancję. Część kliknięć z aplikacji mobilnych trafia do GA4 bez źródła i ląduje w ruchu bezpośrednim, więc **GA4 pokazuje dolną granicę ruchu z AI**.
 
-Z Google jest trudniej, bo ruch z AI Overviews i AI Mode nie ma osobnej kategorii w żadnym z dwóch narzędzi:
+Z Google jest inaczej, bo ruch z AI Overviews i AI Mode wydziela tylko Search Console:
 
-- **Search Console** - Google pisze, że strony pokazane w AI Overviews i AI Mode są raportowane w raporcie Skuteczność, w typie wyszukiwania „Internet”, razem z resztą ruchu z wyszukiwarki, i nie ma filtra, który oddzieliłby kliknięcia z AI Overview,
+- **Search Console** - od czerwca 2026 roku ma raport skuteczności funkcji generatywnej AI z kliknięciami, wyświetleniami i CTR z AI Overviews i AI Mode (łącznie, bez podziału na funkcje i bez fraz), a te same kliknięcia zostają też w zwykłym raporcie Skuteczność w typie „Internet”,
 - **GA4** - kliknięcia z AI Overviews i AI Mode trafiają do zwykłego ruchu organicznego z Google, z tym samym źródłem co kliknięcia w zwykłe wyniki.
 
 > [!ZAPAMIETAJ]
-> GA4 pokaże ruch z ChatGPT, Perplexity i Copilota po domenie źródła, ale ruchu z AI Overviews i AI Mode nie odróżnisz od zwykłych wyników Google ani w GA4, ani w Search Console.
+> GA4 pokaże ruch z ChatGPT, Perplexity i Copilota po domenie źródła. Ruch z AI Overviews i AI Mode wydziela tylko raport funkcji generatywnej AI w Search Console.
 
 ## Raport AI Performance w Bing Webmaster Tools
 
-Bing Webmaster Tools ma od 10 lutego 2026 roku **raport AI Performance, który pokazuje cytowania Twojej strony w odpowiedziach AI** - w Microsoft Copilot, podsumowaniach AI w Bingu i wybranych usługach partnerów. To jedyny raport cytowań udostępniany bezpłatnie przez samego dostawcę wyszukiwarki.
+Bing Webmaster Tools ma od 10 lutego 2026 roku **raport AI Performance, który pokazuje cytowania Twojej strony w odpowiedziach AI** - w Microsoft Copilot, podsumowaniach AI w Bingu i wybranych usługach partnerów. W odróżnieniu od raportu Google pokazuje liczbę cytowań, a nie same kliknięcia i wyświetlenia.
 
 Raport pokazuje trzy główne miary:
 
@@ -168,7 +168,7 @@ ChatGPT za każdym razem generuje odpowiedź od nowa i może wysłać do wyszuki
 
 ### Czy Search Console pokazuje ruch z AI Overviews?
 
-Search Console pokazuje ruch z AI Overviews i AI Mode, ale nie oddzielnie. Google wlicza go do raportu Skuteczność w typie wyszukiwania „Internet”, razem z kliknięciami w zwykłe wyniki. Nie ma filtra, który pokazałby tylko kliknięcia z AI Overview, więc cytowanie w AI Overview trzeba sprawdzać testami pytań.
+Tak. Od czerwca 2026 roku Search Console ma raport skuteczności funkcji generatywnej AI z kliknięciami i wyświetleniami z AI Overviews i AI Mode. Raport łączy obie funkcje i nie pokazuje fraz, więc to, czy AI Overview cytuje Twoją stronę dla konkretnego pytania, nadal sprawdzisz testami.
 
 ### Czym różni się cytowanie od wzmianki w AI?
 
@@ -177,6 +177,7 @@ Cytowanie to link do Twojej strony w źródłach odpowiedzi AI, który może prz
 ## Źródła
 
 - Google Search Central, [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features), dostęp 2026-11-25,
+- pomoc Search Console, [Generative AI performance report (Search)](https://support.google.com/webmasters/answer/16984139), dostęp 2026-12-04,
 - Bing Webmaster Blog, [Introducing AI Performance in Bing Webmaster Tools Public Preview](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/), 10 lutego 2026, dostęp 2026-11-25,
 - OpenAI, [Overview of OpenAI Crawlers](https://developers.openai.com/api/docs/bots), dostęp 2026-11-25,
 - Perplexity, [Perplexity Crawlers](https://docs.perplexity.ai/guides/bots), dostęp 2026-11-25,

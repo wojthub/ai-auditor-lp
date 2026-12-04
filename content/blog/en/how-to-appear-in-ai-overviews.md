@@ -17,7 +17,7 @@ AI Overviews are AI-generated summaries at the top of Google results, with links
 
 An AI Overview appears only when Google decides that a summary adds something to the regular results. That is why some queries get an AI summary and others do not, even within a single topic. In practice, informational questions, how-to queries and comparisons trigger AI Overviews more often, while short navigational searches and brand names rarely do.
 
-For publishers, this means a shift in traffic. Some users get their answer without clicking, and Google says that clicks from results pages with AI Overviews are of higher quality, because users are more likely to spend more time on the site. **Search Console does not report AI Overviews traffic separately**, so the best way to check the effect on your own CTR is to compare clicks and impressions for queries with an AI summary before and after it appeared.
+For publishers, this means a shift in traffic. Some users get their answer without clicking, and Google says that clicks from results pages with AI Overviews are of higher quality, because users are more likely to spend more time on the site. **Since June 2026, Search Console has a separate generative AI performance report**, so you can check the effect on your own traffic in clicks and impressions from AI Overviews and AI Mode.
 
 **AI Overviews have no user toggle to turn them off.** After searching, users can choose the "Web" filter, which shows text links only.
 
@@ -106,7 +106,7 @@ Because AI Overviews reward pages differently from rankings. Of two pages in sim
 
 ## How to measure results in AI Overviews
 
-Google includes traffic from AI Overviews and AI Mode in the Search Console performance report, under the "Web" search type, together with traffic from other results. That report shows the combined effect without isolating citations.
+**You can measure AI Overviews results in the generative AI performance report in Search Console**, available since June 2026. It shows clicks, impressions and CTR from AI Overviews and AI Mode by page, country, date and device, but it combines both features in one dataset and does not show queries. Sites with few impressions in AI features will not see the report.
 
 You can check citations manually by searching for your queries and noting whether your page is among the links in the AI Overview. The result depends on location, though, and can vary between searches, and checking dozens of queries by hand takes hours. To track AI visibility beyond Google as well, see [how to track AI visibility](/blog/how-to-track-ai-visibility).
 
@@ -144,6 +144,7 @@ You do not need an llms.txt file. Google says its search engine does not use suc
 
 - Google Search Central, [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features), accessed 2026-11-10.
 - Google Search Central, [Optimizing your website for generative AI features on Google Search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), accessed 2026-11-10.
+- Search Console Help, [Generative AI performance report (Search)](https://support.google.com/webmasters/answer/16984139), accessed 2026-12-04.
 - Search Console Help, [Search generative AI control](https://support.google.com/webmasters/answer/16908024), accessed 2026-11-10.
 - Google Search Help, [Find information in faster and easier ways with AI Overviews](https://support.google.com/websearch/answer/14901683?hl=en), accessed 2026-11-10.
 - CitationOne, analysis of 1,131 Polish search results pages with an AI Overview from CitationOne audits, as of 2026-11-25.

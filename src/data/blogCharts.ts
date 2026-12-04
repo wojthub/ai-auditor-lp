@@ -99,6 +99,30 @@ export const BLOG_CHARTS: Record<string, BlogChart> = {
     band: { from: 5, to: 9, label: { pl: 'pozycje 6-10: pasmo ~27-36%', en: 'positions 6-10: ~27-36%' } },
   },
 
+  'ai-mode-pozycja': {
+    type: 'columns',
+    title: { pl: 'Pozycja w TOP 10 a źródło w AI Mode', en: 'Top 10 position vs AI Mode source' },
+    subtitle: {
+      pl: '699 polskich fraz z odpowiedzią AI Mode z audytów CitationOne, 28.10-30.11.2026',
+      en: '699 Polish queries with an AI Mode answer from CitationOne audits, 2026-10-28 to 2026-11-30',
+    },
+    summary: {
+      pl: 'Wykres słupkowy: odsetek fraz, w których strona z danej pozycji była wśród źródeł odpowiedzi AI Mode. Pozycja 1 - 41,1%, 2 - 37,8%, 3 - 33,1%, 4 - 30,0%, 5 - 25,5%, 6 - 22,6%, 7 - 20,1%, 8 - 15,3%.',
+      en: 'Bar chart of the share of queries in which the page in a given position was among the AI Mode answer sources. Position 1 41.1%, 2 37.8%, 3 33.1%, 4 30.0%, 5 25.5%, 6 22.6%, 7 20.1%, 8 15.3%.',
+    },
+    caption: {
+      pl: 'Nawet strona z 1. pozycji jest źródłem AI Mode w mniej niż połowie fraz. Źródło: analiza 699 polskich fraz z audytów CitationOne, 28.10-30.11.2026.',
+      en: 'Even the page in position 1 is an AI Mode source for fewer than half of queries. Source: analysis of 699 Polish queries from CitationOne audits, 2026-10-28 to 2026-11-30.',
+    },
+    categories: ['1', '2', '3', '4', '5', '6', '7', '8'],
+    categoryLabel: { pl: 'Pozycja', en: 'Position' },
+    axisLabel: { pl: 'pozycja w wynikach organicznych', en: 'position in organic results' },
+    values: [41.1, 37.8, 33.1, 30.0, 25.5, 22.6, 20.1, 15.3],
+    decimals: 1,
+    unit: '%',
+    max: 50,
+    ticks: [0, 10, 20, 30, 40, 50],
+  },
   'audyt-wymiary': {
     type: 'bars',
     title: { pl: 'Które cechy treści wypadają najsłabiej?', en: 'Which content qualities score lowest?' },

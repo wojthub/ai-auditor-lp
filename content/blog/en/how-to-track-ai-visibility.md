@@ -5,7 +5,7 @@ Key takeaways:
 - **Every AI platform picks its sources in its own way**, so a result in ChatGPT tells you nothing about AI Overviews, and the reverse.
 - A manual test on 20-30 buyer prompts is a free starting point, but **one run is a snapshot**, because AI answers change between runs.
 - **GA4 shows traffic from ChatGPT, Perplexity and Copilot** by referral source domain.
-- **Google counts AI Overviews and AI Mode traffic in the regular Search Console report**, under the "Web" search type, with no separate breakdown.
+- **Since June 2026, Search Console has a separate report for AI Overviews and AI Mode traffic**, but it combines both features, and GA4 still does not separate them.
 - Since February 2026, Bing Webmaster Tools has an **AI Performance report with citation counts in Microsoft Copilot**, the only such report published by a search engine itself.
 
 This guide is for SEO specialists and site owners who practice generative engine optimization (GEO) and want to know whether that work pays off. Two checks catch the most problems early - the Bing AI Performance report, which counts Copilot citations, and server logs, where ChatGPT-User and Perplexity-User show which pages AI fetches during conversations. OpenAI also states that sites that opt out of OAI-SearchBot will not be shown in ChatGPT search answers. The methods fall into three groups - **direct** (checking citations in AI answers), **analytical** (AI referral traffic in GA4 and Search Console) and **technical** (AI crawler visits in server logs). For each one, we cover what it measures, what it misses and how much time it takes.
@@ -26,7 +26,7 @@ Platforms also differ in where they get their sources, which tells you where to 
 
 | Platform | Where it gets sources | Where to check citations |
 |---|---|---|
-| Google AI Overviews and AI Mode | Google index | Prompt tests, Search Console traffic without a breakdown |
+| Google AI Overviews and AI Mode | Google index | Prompt tests, generative AI report in Search Console |
 | Gemini | Google Search | Prompt tests |
 | ChatGPT | OpenAI search with the OAI-SearchBot crawler and search partners | Prompt tests, GA4, server logs |
 | Perplexity | Its own index built by PerplexityBot | Prompt tests, GA4, server logs |
@@ -81,17 +81,17 @@ AI referral traffic tracking in Google Analytics 4 relies on **referral source d
 
 Links from ChatGPT often carry a `utm_source=chatgpt.com` parameter, which GA4 reads as the source. OpenAI does not document it, so treat it as a convenience, not a guarantee. Some clicks from mobile apps reach GA4 without a referrer and land in direct traffic, so **GA4 shows a lower bound of your AI traffic**.
 
-Google is harder, because AI Overviews and AI Mode traffic has no separate category in either tool:
+Google is different, because only Search Console separates AI Overviews and AI Mode traffic:
 
-- **Search Console.** Google says pages shown in AI Overviews and AI Mode are reported in the Performance report under the "Web" search type, together with the rest of your search traffic, and no filter separates clicks from an AI Overview.
+- **Search Console.** Since June 2026 it has a generative AI performance report with clicks, impressions and CTR from AI Overviews and AI Mode (combined, with no split by feature and no queries), and the same clicks also stay in the regular Performance report under "Web".
 - **GA4.** Clicks from AI Overviews and AI Mode land in regular Google organic traffic, with the same source as clicks on regular results.
 
 > [!REMEMBER]
-> GA4 shows traffic from ChatGPT, Perplexity and Copilot by source domain, but neither GA4 nor Search Console separates AI Overviews and AI Mode traffic from regular Google results.
+> GA4 shows traffic from ChatGPT, Perplexity and Copilot by source domain. Only the generative AI report in Search Console separates AI Overviews and AI Mode traffic.
 
 ## The AI Performance report in Bing Webmaster Tools
 
-Since February 10, 2026, Bing Webmaster Tools has an **AI Performance report that shows citations of your site in AI answers** - in Microsoft Copilot, AI summaries in Bing and select partner integrations. It is the only free citation report published by a search engine itself.
+Since February 10, 2026, Bing Webmaster Tools has an **AI Performance report that shows citations of your site in AI answers** - in Microsoft Copilot, AI summaries in Bing and select partner integrations. Unlike the Google report, it counts citations rather than just clicks and impressions.
 
 The report shows three main metrics:
 
@@ -168,7 +168,7 @@ ChatGPT generates each answer from scratch and can send different helper queries
 
 ### Does Search Console show AI Overviews traffic?
 
-Search Console includes AI Overviews and AI Mode traffic, but not separately. Google counts it in the Performance report under the "Web" search type, together with clicks on regular results. No filter shows only AI Overview clicks, so you have to check AI Overview citations with prompt tests.
+Yes. Since June 2026, Search Console has a generative AI performance report with clicks and impressions from AI Overviews and AI Mode. It combines both features and does not show queries, so you still need prompt tests to check whether an AI Overview cites your page for a specific question.
 
 ### What is the difference between a citation and a mention in AI?
 
@@ -177,6 +177,7 @@ A citation is a link to your page among the sources of an AI answer, and it can 
 ## Sources
 
 - Google Search Central, [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features), accessed 2026-11-25.
+- Search Console Help, [Generative AI performance report (Search)](https://support.google.com/webmasters/answer/16984139), accessed 2026-12-04.
 - Bing Webmaster Blog, [Introducing AI Performance in Bing Webmaster Tools Public Preview](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/), February 10, 2026, accessed 2026-11-25.
 - OpenAI, [Overview of OpenAI Crawlers](https://developers.openai.com/api/docs/bots), accessed 2026-11-25.
 - Perplexity, [Perplexity Crawlers](https://docs.perplexity.ai/guides/bots), accessed 2026-11-25.

@@ -17,7 +17,7 @@ AI Overviews, po polsku Przegląd od AI, to podsumowanie wygenerowane przez AI n
 
 AI Overview pojawia się tylko wtedy, gdy Google uzna, że podsumowanie wnosi coś do zwykłych wyników. Dlatego część zapytań ma podsumowanie AI, a część nie, nawet w obrębie jednego tematu.
 
-Dla wydawców oznacza to zmianę w ruchu. Część użytkowników dostaje odpowiedź bez kliknięcia, a Google podaje, że kliknięcia z wyników z AI Overviews są wyższej jakości, bo użytkownicy częściej zostają dłużej na stronie. **Search Console nie wydziela ruchu z AI Overviews**, więc wpływ na CTR własnej strony najlepiej sprawdzić, porównując kliknięcia i wyświetlenia fraz z podsumowaniem AI przed i po jego pojawieniu się.
+Dla wydawców oznacza to zmianę w ruchu. Część użytkowników dostaje odpowiedź bez kliknięcia, a Google podaje, że kliknięcia z wyników z AI Overviews są wyższej jakości, bo użytkownicy częściej zostają dłużej na stronie. **Search Console ma od czerwca 2026 roku osobny raport skuteczności funkcji generatywnej AI**, więc wpływ na ruch własnej strony sprawdzisz w kliknięciach i wyświetleniach z AI Overviews i AI Mode.
 
 **Użytkownik nie może wyłączyć tej funkcji.** Może za to wybrać po wyszukaniu filtr „Internet”, który pokazuje same linki tekstowe.
 
@@ -106,9 +106,9 @@ Bo AI Overviews nagradza strony inaczej niż ranking. Z dwóch stron na podobnej
 
 ## Jak mierzyć efekty w AI Overviews
 
-Ruch z AI Overviews i AI Mode Google wlicza do raportu skuteczności w Search Console, w typie wyszukiwania „Internet”, razem z ruchem z innych wyników. Ten raport pokazuje więc łączny efekt bez wydzielenia samych cytowań.
+**Efekty w AI Overviews zmierzysz w raporcie skuteczności funkcji generatywnej AI w Search Console**, dostępnym od czerwca 2026 roku. Pokazuje kliknięcia, wyświetlenia i CTR z AI Overviews i AI Mode z podziałem na strony, kraje, daty i urządzenia, ale obie funkcje łączy w jednych danych i nie pokazuje fraz. Witryna z małą liczbą wyświetleń w funkcjach AI raportu nie zobaczy.
 
-Cytowania sprawdzisz ręcznie, wyszukując swoje frazy i zapisując, czy strona jest wśród linków w AI Overview. Wynik zależy jednak od lokalizacji i bywa różny przy kolejnych wyszukiwaniach, a przy kilkudziesięciu frazach ręczne sprawdzanie zajmuje godziny. Jak mierzyć widoczność w AI także poza Google, opisujemy w poradniku [jak sprawdzić widoczność strony w AI](/pl/blog/widocznosc-w-ai).
+Cytowania dla konkretnych fraz sprawdzisz ręcznie, wyszukując je i zapisując, czy strona jest wśród linków w AI Overview. Wynik zależy jednak od lokalizacji i bywa różny przy kolejnych wyszukiwaniach, a przy kilkudziesięciu frazach ręczne sprawdzanie zajmuje godziny. Jak mierzyć widoczność w AI także poza Google, opisujemy w poradniku [jak sprawdzić widoczność strony w AI](/pl/blog/widocznosc-w-ai).
 
 [Audyt CitationOne](/pl/jak-to-dziala) sprawdza, czy dla wybranej frazy jest AI Overview i czy cytuje Twoją stronę. Porównuje też Twój tekst z TOP 10 w [10 wymiarach jakości treści i E-E-A-T](/pl/wymiary) i pokazuje, których pytań pobocznych brakuje.
 
@@ -145,5 +145,6 @@ AI Overviews działa w Polsce i po polsku. Polska jest na liście krajów, a pol
 - Google Search Central, [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features), dostęp 2026-11-10,
 - Google Search Central, [Optimizing your website for generative AI features on Google Search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), dostęp 2026-11-10,
 - pomoc Search Console, [Search generative AI control](https://support.google.com/webmasters/answer/16908024), dostęp 2026-11-10,
+- pomoc Search Console, [Generative AI performance report (Search)](https://support.google.com/webmasters/answer/16984139), dostęp 2026-12-04,
 - pomoc wyszukiwarki Google, [Przegląd od AI w wynikach wyszukiwania](https://support.google.com/websearch/answer/14901683?hl=pl), dostęp 2026-11-10,
 - CitationOne, analiza 1131 polskich SERP-ów z AI Overview z audytów w CitationOne, stan na 2026-11-25.

@@ -62,7 +62,7 @@ function html({ lang, title }, v) {
 <div class="dots"></div>
 <div class="wrap">
   <div class="top"><div class="logo">CitationOne</div><div class="pill">${LABEL[lang]}</div></div>
-  <h1>${esc(title)}</h1>
+  <h1>${esc(title).replace(/AI (Mode|Overviews)/g, "<span style=\"white-space:nowrap\">AI $1</span>")}</h1>
   ${v.author ? `<div class="author"><img src="data:image/jpeg;base64,${AUTHOR}" alt="">
     <div><div class="name">Wojciech Władziński-Ulatowski</div><div class="site">citationone.com</div></div></div>` : ""}
 </div>
