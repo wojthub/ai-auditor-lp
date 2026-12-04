@@ -46,11 +46,11 @@ const COPY: Record<'pl' | 'en', Copy> = {
     colDeviation: 'Score odbiegania',
     colSimilarity: 'Score podobieństwa',
     rows: [
-      { url: 'example.com/blog/raport-rynku-nieruchomosci', title: 'Raport rynku nieruchomości 2026', score: '0.257' },
-      { url: 'example.com/blog/konferencja-branzowa-2026', title: 'Konferencja branżowa 2026 - relacja', score: '0.240' },
-      { url: 'example.com/blog/koszt-ksiegi-wieczystej', title: 'Ile kosztuje założenie księgi wieczystej', score: '0.234' },
-      { url: 'example.com/blog/finansowanie-aut-w-leasingu', title: 'Zmiany w finansowaniu aut w leasingu', score: '0.220' },
-      { url: 'example.com/blog/mieszkanie-do-sprzedazy', title: 'Jak przygotować mieszkanie do sprzedaży', score: '0.206' },
+      { url: 'example.com/blog/raport-rynku-nieruchomosci', title: 'Raport rynku nieruchomości 2026', score: '0,257' },
+      { url: 'example.com/blog/konferencja-branzowa-2026', title: 'Konferencja branżowa 2026 - relacja', score: '0,240' },
+      { url: 'example.com/blog/koszt-ksiegi-wieczystej', title: 'Ile kosztuje założenie księgi wieczystej', score: '0,234' },
+      { url: 'example.com/blog/finansowanie-aut-w-leasingu', title: 'Zmiany w finansowaniu aut w leasingu', score: '0,220' },
+      { url: 'example.com/blog/mieszkanie-do-sprzedazy', title: 'Jak przygotować mieszkanie do sprzedaży', score: '0,206' },
     ],
     cannibalHeading: 'Kanibalizacja',
     cannibalNote: 'Strony w jednej grupie konkurują o tę samą intencję - wysokie podobieństwo oznacza, że wyszukiwarka nie wie, którą pokazać. Wybierz najmocniejszą, scal pozostałe albo zróżnicuj je na osobne podtematy.',
@@ -64,16 +64,16 @@ const COPY: Record<'pl' | 'en', Copy> = {
     openGroup: {
       n: 2,
       pages: 3,
-      score: '0.914',
+      score: '0,914',
       rows: [
-        { url: 'example.com/blog/kredyt-na-dowod', title: 'Kredyt na dowód bez umowy o pracę', score: '0.914' },
-        { url: 'example.com/blog/kredyt-na-oswiadczenie', title: 'Kredyt dla firm na oświadczenie', score: '0.901' },
-        { url: 'example.com/blog/pozyczka-bez-zaswiadczen', title: 'Pożyczka bez zaświadczeń o dochodach', score: '0.880' },
+        { url: 'example.com/blog/kredyt-na-dowod', title: 'Kredyt na dowód bez umowy o pracę', score: '0,914' },
+        { url: 'example.com/blog/kredyt-na-oswiadczenie', title: 'Kredyt dla firm na oświadczenie', score: '0,901' },
+        { url: 'example.com/blog/pozyczka-bez-zaswiadczen', title: 'Pożyczka bez zaświadczeń o dochodach', score: '0,880' },
       ],
     },
     collapsedGroups: [
-      { n: 3, pages: 4, score: '0.987' },
-      { n: 5, pages: 3, score: '0.919' },
+      { n: 3, pages: 4, score: '0,987' },
+      { n: 5, pages: 3, score: '0,919' },
     ],
   },
   en: {
@@ -90,7 +90,7 @@ const COPY: Record<'pl' | 'en', Copy> = {
     colSimilarity: 'Similarity score',
     rows: [
       { url: 'example.com/blog/property-market-report', title: 'Property market report 2026', score: '0.257' },
-      { url: 'example.com/blog/industry-conference-2026', title: 'Industry conference 2026 – recap', score: '0.240' },
+      { url: 'example.com/blog/industry-conference-2026', title: 'Industry conference 2026 - recap', score: '0.240' },
       { url: 'example.com/blog/land-registry-cost', title: 'How much a land registry entry costs', score: '0.234' },
       { url: 'example.com/blog/car-leasing-changes', title: 'Changes in car leasing finance', score: '0.220' },
       { url: 'example.com/blog/flat-ready-to-sell', title: 'How to get a flat ready to sell', score: '0.206' },

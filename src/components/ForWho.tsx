@@ -78,7 +78,7 @@ export default function ForWho() {
               alignItems: 'center',
             }}
           >
-            Niezależnie czy planujesz strategię, piszesz treści, czy obsługujesz klientów - CitationOne daje twardy benchmark, na którym możesz działać.
+            Niezależnie od tego, czy planujesz strategię, piszesz treści, czy obsługujesz klientów - CitationOne daje twardy benchmark, na którym możesz działać.
           </p>
         </div>
 

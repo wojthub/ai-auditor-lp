@@ -47,7 +47,7 @@ const FEATURES = [
   },
   {
     title: 'Wdrożenie rekomendacji w treść',
-    body: 'Wybrane zalecenia z audytu wpisujesz w tekst jednym żądaniem i odbierasz gotową wersję w Markdown razem z nowym title i description. Ten sam mechanizm i ta sama cena co „Wdrożenie w treść" w panelu.',
+    body: 'Wybrane zalecenia z audytu wpisujesz w tekst jednym żądaniem i odbierasz gotową wersję w Markdown razem z nowym title i description. Ten sam mechanizm i ta sama cena co „Wdrożenie w treść” w panelu.',
   },
   {
     title: 'Fraza przed audytem',

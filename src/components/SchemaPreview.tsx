@@ -57,7 +57,10 @@ const COPY: Record<'pl' | 'en', Copy> = {
     coverageHeading: 'Pokrycie typów schema',
     issuesHeading: 'Najczęstsze problemy',
     statusLabels: { missing: 'brak', incomplete: 'niekompletny' },
-    pagesWord: (n) => `${n} stron`,
+    pagesWord: (n) => {
+      const d = n % 10, h = n % 100;
+      return `${n} ${d >= 2 && d <= 4 && (h < 12 || h > 14) ? 'strony' : 'stron'}`;
+    },
     coverage: COVERAGE,
     issues: ISSUES,
   },

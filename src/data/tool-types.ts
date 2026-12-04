@@ -100,7 +100,7 @@ export const TOOL_STRINGS_PL: ToolStrings = {
   basePath: '/pl/narzedzia',
   breadcrumbRoot: 'Narzędzia',
   breadcrumbAria: 'Ścieżka nawigacji',
-  heroNote: 'Bez abonamentu – jedna analiza kosztuje 1 kredyt.',
+  heroNote: 'Bez abonamentu - jedna analiza kosztuje 1 kredyt.',
   tocAria: 'Na tej stronie',
   toc: [
     { id: 'czym-to-jest', label: 'Definicja' },

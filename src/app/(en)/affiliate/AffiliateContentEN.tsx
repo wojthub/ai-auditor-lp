@@ -275,8 +275,8 @@ export default function AffiliateContentEN() {
           <div className="aff-calc">
             {[
               { label: 'Client buys 25 credits', order: 'EUR 50', gain: '≈ EUR 5' },
-              { label: 'Client buys 100 credits', order: 'EUR 182', gain: '≈ EUR 18' },
-              { label: 'Client buys 300 credits', order: 'EUR 462', gain: '≈ EUR 46' },
+              { label: 'Client buys 110 credits', order: 'EUR 200', gain: '≈ EUR 20' },
+              { label: 'Client buys 390 credits', order: 'EUR 600', gain: '≈ EUR 60' },
             ].map((row) => (
               <div
                 key={row.label}
@@ -296,7 +296,7 @@ export default function AffiliateContentEN() {
             ))}
           </div>
           <p style={{ fontSize: 13, color: '#818898', lineHeight: 1.6, marginTop: 16, marginBottom: 0 }}>
-            Illustrative, rounded figures. The actual commission is calculated on the net value of
+            Illustrative figures based on list prices (the 110 and 390 credit packages include free bonus credits). The actual commission is calculated on the net value of
             each order and repeats on every further purchase by the same person.
           </p>
         </motion.div>

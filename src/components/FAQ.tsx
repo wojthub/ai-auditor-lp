@@ -20,7 +20,7 @@ const faqs = [
   {
     question: 'Jak działa system kredytowy i audyt masowy?',
     answer:
-      'Stosujemy prosty model: 1 kredyt = 1 pełny audyt URL. W audycie masowym analiza intencji i dobór słów dla sitemapy do 200 URL-i kosztuje tylko 1 kredyt. Ty decydujesz, dla których stron chcesz wygenerować pełne raporty.',
+      'Stosujemy prosty model: 1 kredyt = 1 pełny audyt URL. W audycie masowym pobranie stron, dobór słów kluczowych i podgląd listy są darmowe. Kredyty schodzą dopiero po potwierdzeniu: 1 za każdy adres, który zostawisz do audytu.',
   },
   {
     question: 'Czy moje kredyty mają datę ważności?',
@@ -30,7 +30,7 @@ const faqs = [
   {
     question: 'Jak wykorzystać 3 darmowe kredyty na start?',
     answer:
-      'Wystarczy założyć konto przez Google lub e-mail. Od razu otrzymujesz 3 kredyty, które pozwalają na wykonanie 3 pełnych audytów lub analizę masową sitemapy. Bez podpinania karty.',
+      'Wystarczy założyć konto przez Google lub e-mail. Od razu otrzymujesz 3 kredyty, które pozwalają na wykonanie 3 pełnych audytów, także w audycie masowym. Bez podpinania karty.',
   },
 ];
 

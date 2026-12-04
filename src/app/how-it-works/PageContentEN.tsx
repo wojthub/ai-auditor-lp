@@ -94,7 +94,7 @@ function BenchmarkVisual() {
     <div style={{ background: '#ffffff', border: '1px solid #dfe1e7', borderRadius: 10, padding: '18px 18px 10px', overflow: 'hidden' }}>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, flexWrap: 'wrap', marginBottom: 16 }}>
         <span style={{ fontSize: 13, fontWeight: 700, color: '#0d0d12' }}>Competition</span>
-        <span style={{ fontSize: 12, color: '#818898' }}>for &bdquo;{SERP_HEAD.phrase}&rdquo;</span>
+        <span style={{ fontSize: 12, color: '#818898' }}>for &ldquo;{SERP_HEAD.phrase}&rdquo;</span>
       </div>
 
       <SourceHeading logo="/logos/google.webp">Google &middot; Top 10 SERP</SourceHeading>
@@ -395,7 +395,7 @@ const DIMS = [
   },
   {
     num: '10', id: 'Effort', slug: 'effort-score', label: 'Effort Score',
-    medium: 'Measures visible editorial effort: article length, images, video, tables and FAQ schema. AI models prefer polished content - not quick drafts.',
+    medium: 'Measures visible editorial effort: article length, images, video, tables, lists and update date. AI models prefer polished content - not quick drafts.',
   },
   {
     num: '', id: 'E-E-A-T', slug: 'e-e-a-t', label: 'E-E-A-T',

@@ -256,7 +256,7 @@ function AIOverviewVisual() {
         ))}
       </div>
       <div style={{ padding: '10px 18px', borderTop: '1px solid #eceff3', background: '#f8fafb' }}>
-        <p style={{ fontSize: 11, color: '#818898', margin: 0 }}>2 luki - raport wskazuje co napisać, żeby pokryć brakujące sub-zapytania</p>
+        <p style={{ fontSize: 11, color: '#818898', margin: 0 }}>2 luki - raport wskazuje, co napisać, żeby pokryć brakujące sub-zapytania</p>
       </div>
     </div>
   );
@@ -359,13 +359,13 @@ function ExportVisual() {
 const DIMS = [
   {
     num: '01', id: 'CSI Alignment', slug: 'zgodnosc-z-csi', label: 'Zgodność z CSI',
-    medium: 'Sprawdza czy artykuł odpowiada na dokładnie to pytanie, które zadał użytkownik - nie podobne, lecz dokładnie to.',
+    medium: 'Sprawdza, czy artykuł odpowiada na dokładnie to pytanie, które zadał użytkownik - nie podobne, lecz dokładnie to.',
     expert: 'Walidacja Central Entity, Search Context, Predicate. BLUF check w lead, EAV coverage, walidacja samodzielności sekcji H2 (200-500 słów, autonomia, CE min 2×). W trybie Full: gap analysis P1-P4 vs benchmark SERP.',
     icon: <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" /></svg>,
   },
   {
     num: '02', id: 'Density', slug: 'gestosc-informacji', label: 'Gęstość informacji',
-    medium: 'Mierzy ile faktów jest w artykule. Ogólniki i puste zdania zaniżają wynik - konkretne dane i liczby go podnoszą.',
+    medium: 'Mierzy, ile faktów jest w artykule. Ogólniki i puste zdania zaniżają wynik - konkretne dane i liczby go podnoszą.',
     expert: 'Score = (zdania_faktyczne / wszystkie) × 10. Kary: słowa modalne (-0.5), puste frazy (-1.0), przymiotniki ocenne. Bonusy: konkretne liczby (+1.0), encje (+0.5), wartości EAV (+1.0).',
     icon: <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18M3 10h14M3 14h10M3 18h7" /></svg>,
   },
@@ -395,7 +395,7 @@ const DIMS = [
   },
   {
     num: '07', id: 'TF-IDF', slug: 'tf-idf', label: 'TF-IDF',
-    medium: 'Sprawdza czy artykuł używa terminologii branżowej. Brak specjalistycznych pojęć sygnalizuje AI: "ten autor nie zna tematu głęboko".',
+    medium: 'Sprawdza, czy artykuł używa terminologii branżowej. Brak specjalistycznych pojęć sygnalizuje AI: "ten autor nie zna tematu głęboko".',
     expert: 'Score = (high_idf_terms_present / oczekiwane) × 10. HIGH IDF: terminy specjalistyczne, wielowyrazowe frazy branżowe. W trybie Full: realne dane z korpusu 10 konkurentów SERP (computeTermStats).',
     icon: <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.35-4.35M8 11h6M8 8h4" /></svg>,
   },
@@ -407,13 +407,13 @@ const DIMS = [
   },
   {
     num: '09', id: 'Fan-Out', slug: 'pokrycie-fan-out', label: 'Pokrycie Fan-Out i AIO',
-    medium: 'Każde zapytanie to de facto kilka pod-pytań naraz. Sprawdzamy ile z nich obsługuje artykuł - bo AI używa właśnie tych pod-pytań do syntezy.',
+    medium: 'Każde zapytanie to de facto kilka pod-pytań naraz. Sprawdzamy, ile z nich obsługuje artykuł - bo AI używa właśnie tych pod-pytań do syntezy.',
     expert: 'Dekompozycja CSI na 5-10 sub-queries (semantic/intent/verification). Tryb Full: grounding wobec PAA/Related Searches - tagi CONFIRMED/OVERVIEW/PREDICTED/SERP-ONLY. Malus -1 za niepokryte SERP-ONLY.',
     icon: <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v4M8 12l-4 4M16 12l4 4M12 8l-4 4h8l-4-4" /></svg>,
   },
   {
     num: '10', id: 'Effort', slug: 'effort-score', label: 'Effort Score',
-    medium: 'Mierzy widoczny wysiłek redakcyjny: długość artykułu, zdjęcia, wideo, tabele i schema FAQ. Modele AI preferują treści dopracowane - nie pisane na szybko.',
+    medium: 'Mierzy widoczny wysiłek redakcyjny: długość artykułu, zdjęcia, wideo, tabele, listy i datę aktualizacji. Modele AI preferują treści dopracowane - nie pisane na szybko.',
     expert: 'Deterministyczny scoring na metrykach ze struktury strony: długość treści (próg = średnia top 10, bez benchmarku 700 słów), imageCount, videoCount, listy i tabele, hierarchia H1/H2/H3, wyróżnienia, spis treści, ściany tekstu, data publikacji lub aktualizacji. Zestaw kryteriów zależy od typu treści. Waga 0.06 w CQS.',
     icon: <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round"><path d="M3 3v18h18" /><path d="M7 16l4-4 4 4 4-8" /></svg>,
   },
@@ -632,7 +632,7 @@ export default function PageContent() {
               Konkretne rekomendacje z mierzalnym wpływem na CQS
             </h2>
             <p style={{ fontSize: 16, color: '#666d80', maxWidth: 600, lineHeight: 1.65, margin: '0 0 4px' }}>
-              Zapomnij o ogólnych wskazówkach. CitationOne wskazuje precyzyjne fragmenty treści wymagające optymalizacji i dostarcza gotowe wersje „Przed i Po". Widzisz szacowany wzrost wyniku dla każdej zmiany, dzięki czemu wdrażasz tylko te poprawki, które najskuteczniej budują Twój autorytet w odpowiedziach AI.
+              Zapomnij o ogólnych wskazówkach. CitationOne wskazuje precyzyjne fragmenty treści wymagające optymalizacji i dostarcza gotowe wersje „Przed i Po”. Widzisz szacowany wzrost wyniku dla każdej zmiany, dzięki czemu wdrażasz tylko te poprawki, które najskuteczniej budują Twój autorytet w odpowiedziach AI.
             </p>
           </motion.div>
           <motion.div {...fadeUp(0.1)}><BeforeAfterVisual /></motion.div>
@@ -675,7 +675,7 @@ export default function PageContent() {
                 AI widzi encje - nie tylko słowa kluczowe
               </h2>
               <p style={{ fontSize: 15.5, color: '#36394a', lineHeight: 1.7, margin: '0 0 4px' }}>
-                Modele językowe budują reprezentację wiedzy na podstawie faktów - encji i ich atrybutów. Raport mapuje te relacje i pokazuje które fakty wyróżniają Cię na tle konkurencji (<strong>Wyróżnik</strong>), które są must-have (<strong>Podstawa</strong>) i których Ci brakuje.
+                Modele językowe budują reprezentację wiedzy na podstawie faktów - encji i ich atrybutów. Raport mapuje te relacje i pokazuje, które fakty wyróżniają Cię na tle konkurencji (<strong>Wyróżnik</strong>), które są must-have (<strong>Podstawa</strong>) i których Ci brakuje.
               </p>
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {['Pełna tabela encji z klasyfikacją Wyróżnik/Podstawa/Rzadki', 'Mapa pokrycia: pokryte / luka / unikalne', 'Interaktywny graf wiedzy w aplikacji'].map(item => (
@@ -702,7 +702,7 @@ export default function PageContent() {
                 Narzędzie stworzone z myślą o płynnej pracy zespołu
               </h2>
               <p style={{ fontSize: 15.5, color: '#36394a', lineHeight: 1.7, margin: '0 0 4px' }}>
-                Wyniki każdego audytu możesz natychmiast pobrać i wdrożyć. <strong>Publiczny link</strong> - czytelne, pozbawione technicznego żargonu podsumowanie z Twoim logo, gotowe do wysyłki do klienta. <strong>Plik Markdown</strong> - gotowy zestaw wytycznych strukturalnych dla copywriterów i redaktorów. <strong>Plan „Quick Wins"</strong> - wyselekcjonowana lista poprawek, które skokowo podniosą jakość contentu w oczach AI.
+                Wyniki każdego audytu możesz natychmiast pobrać i wdrożyć. <strong>Publiczny link</strong> - czytelne, pozbawione technicznego żargonu podsumowanie z Twoim logo, gotowe do wysyłki do klienta. <strong>Plik Markdown</strong> - gotowy zestaw wytycznych strukturalnych dla copywriterów i redaktorów. <strong>Plan „Quick Wins”</strong> - wyselekcjonowana lista poprawek, które skokowo podniosą jakość contentu w oczach AI.
               </p>
               <div style={{ display: 'flex', gap: 12 }}>
                 {[
@@ -730,12 +730,12 @@ export default function PageContent() {
               Szybkie poprawki - od razu po audycie
             </h2>
             <p style={{ fontSize: 16, color: '#666d80', maxWidth: 640, lineHeight: 1.65 }}>
-              Do 7 gotowych poprawek wygenerowanych algorytmicznie. Każda z badge'em źródła i linkiem do wymiaru, który ją wykrył. Wiesz co poprawić zanim przeczytasz cały raport.
+              Do 7 gotowych poprawek wygenerowanych algorytmicznie. Każda z badge'em źródła i linkiem do wymiaru, który ją wykrył. Wiesz, co poprawić zanim przeczytasz cały raport.
             </p>
           </motion.div>
           <motion.div {...fadeUp(0.1)} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12 }}>
             {[
-              { badge: 'Effort', color: '#CA8A04', text: 'Dodaj tabelę porównawczą - konkurencja używa w 7/10 artykułach' },
+              { badge: 'Effort', color: '#CA8A04', text: 'Dodaj tabelę porównawczą - konkurencja używa w 7 z 10 artykułów' },
               { badge: 'Title', color: '#0891b2', text: 'Skróć title do 60 znaków (obecnie 78)' },
               { badge: 'EEAT', color: '#7c3aed', text: 'Dodaj datę aktualizacji i bio autora' },
               { badge: 'Fan-Out', color: ACCENT, text: 'Pokryj sub-zapytanie "jak mierzyć efekty"' },

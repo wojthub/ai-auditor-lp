@@ -79,7 +79,7 @@ AI referral traffic tracking in Google Analytics 4 relies on **referral source d
 
 `chatgpt\.com|perplexity\.ai|copilot\.microsoft\.com|gemini\.google\.com|claude\.ai`
 
-Links from ChatGPT often carry a `utm_source=chatgpt.com` parameter, which GA4 reads as the source. OpenAI does not document it, so treat it as a convenience, not a guarantee. Some clicks from mobile apps reach GA4 without a referrer and land in direct traffic, so **GA4 shows a lower bound of your AI traffic**.
+Links from ChatGPT often carry a `utm_source=chatgpt.com` parameter, which GA4 reads as the source. According to the OpenAI publishers FAQ, ChatGPT adds this parameter to its links. Some clicks from mobile apps reach GA4 without a referrer and land in direct traffic, so **GA4 shows a lower bound of your AI traffic**.
 
 Google is different, because only Search Console separates AI Overviews and AI Mode traffic:
 

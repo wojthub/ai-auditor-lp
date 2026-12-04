@@ -140,7 +140,7 @@ export default function WymiaryContent() {
               11 wymiarów jakości treści
             </h1>
             <p style={{ fontSize: 17, color: '#36394a', lineHeight: 1.7, maxWidth: 680, margin: '0 auto 36px' }}>
-              Modele stojące za ChatGPT i Google AI Overview oceniają treść algorytmicznie. CitationOne przekłada te procesy na 10 mierzalnych wymiarów, które składają się na Twój Content Quality Score (CQS).
+              Modele stojące za ChatGPT i Google AI Overview oceniają treść algorytmicznie. CitationOne przekłada te procesy na 11 mierzalnych wymiarów, które składają się na Twój Content Quality Score (CQS).
             </p>
 
             {/* CQS box */}

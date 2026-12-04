@@ -40,7 +40,7 @@ export const CASE_STUDIES_PL: Record<string, CaseStudyData> = {
       { label: 'Sklep', value: 'maszyny-komunalne.eu' },
       { label: 'Branża', value: 'maszyny rolnicze i komunalne' },
       { label: 'Okres', value: 'styczeń - listopad 2026' },
-      { label: 'Zakres', value: '12 kategorii, 16 produktów' },
+      { label: 'Zakres', value: '12 kategorii, 15 produktów' },
       { label: 'Funkcje', value: 'audyt, analiza TOP10, API' },
     ],
 

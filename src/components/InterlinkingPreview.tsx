@@ -35,7 +35,7 @@ const COPY: Record<'pl' | 'en', Copy> = {
       { value: '55', label: 'propozycji linków' },
       { value: '71', label: 'stron' },
       { value: '45%', label: 'pokrycie' },
-      { value: '0.8', label: 'śr. linków na stronę' },
+      { value: '0,8', label: 'śr. linków na stronę' },
       { value: '39', label: 'stron bez linków przychodzących', danger: true },
     ],
     tabs: ['Propozycje linków', 'Statystyki', 'Eksport'],
@@ -50,7 +50,7 @@ const COPY: Record<'pl' | 'en', Copy> = {
         anchor: 'zainstalować przeglądarkę',
         targetTitle: 'Jak zainstalować przeglądarkę w telefonie',
         targetUrl: 'example.com/przegladarka-w-telefonie',
-        score: '0.84',
+        score: '0,84',
       },
       {
         sourceTitle: 'Jaka przeglądarka jest najlepsza?',
@@ -58,7 +58,7 @@ const COPY: Record<'pl' | 'en', Copy> = {
         anchor: 'porównanie przeglądarek',
         targetTitle: 'Jakie są przeglądarki internetowe?',
         targetUrl: 'example.com/jakie-sa-przegladarki',
-        score: '0.82',
+        score: '0,82',
       },
       {
         sourceTitle: 'Jakie są przeglądarki internetowe?',
@@ -66,7 +66,7 @@ const COPY: Record<'pl' | 'en', Copy> = {
         anchor: 'przeglądarki internetowej',
         targetTitle: 'Co to jest przeglądarka internetowa',
         targetUrl: 'example.com/co-to-jest-przegladarka',
-        score: '0.82',
+        score: '0,82',
       },
       {
         sourceTitle: 'Jak ustawić domyślną przeglądarkę',
@@ -74,7 +74,7 @@ const COPY: Record<'pl' | 'en', Copy> = {
         anchor: 'ustawić domyślną',
         targetTitle: 'Jak ustawić wyszukiwarkę jako domyślną',
         targetUrl: 'example.com/domyslna-wyszukiwarka',
-        score: '0.81',
+        score: '0,81',
       },
       {
         sourceTitle: 'Gdzie jest przeglądarka w telefonie?',
@@ -82,7 +82,7 @@ const COPY: Record<'pl' | 'en', Copy> = {
         anchor: 'gdzie jest przeglądarka',
         targetTitle: 'Jak wyczyścić historię przeglądarki',
         targetUrl: 'example.com/wyczyscic-historie',
-        score: '0.80',
+        score: '0,80',
       },
     ],
   },

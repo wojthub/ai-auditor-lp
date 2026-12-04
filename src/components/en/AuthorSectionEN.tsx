@@ -39,7 +39,7 @@ export default function AuthorSectionEN() {
               Creator of CitationOne
             </p>
             <p style={{ fontSize: 15.5, color: '#36394a', lineHeight: 1.68, margin: '0 0 24px' }}>
-              SEO expert with 15+ years of experience, specializing in organic growth for the financial industry. Currently leading SEO strategy and conversion at Lendi, with a proven track record of scaling brand in the most competitive YMYL niche.
+              SEO expert with 15+ years of experience, specializing in organic growth for the financial industry. Currently leading SEO strategy and conversion at Lendi, with a proven track record of scaling brands in the most competitive YMYL niche.
             </p>
 
             <a className="btn-pop"

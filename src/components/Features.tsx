@@ -376,7 +376,7 @@ export default function Features() {
               Konkretne rekomendacje z mierzalnym wpływem na CQS
             </h2>
             <p style={{ fontSize: 16, color: '#666d80', maxWidth: 560, lineHeight: 1.65 }}>
-              Zapomnij o ogólnych wskazówkach. CitationOne wskazuje precyzyjne fragmenty treści wymagające optymalizacji i dostarcza gotowe wersje „Przed i Po". Widzisz szacowany wzrost wyniku dla każdej zmiany, dzięki czemu wdrażasz tylko te poprawki, które najskuteczniej budują Twój autorytet w odpowiedziach AI.
+              Zapomnij o ogólnych wskazówkach. CitationOne wskazuje precyzyjne fragmenty treści wymagające optymalizacji i dostarcza gotowe wersje „Przed i Po”. Widzisz szacowany wzrost wyniku dla każdej zmiany, dzięki czemu wdrażasz tylko te poprawki, które najskuteczniej budują Twój autorytet w odpowiedziach AI.
             </p>
           </motion.div>
           <motion.div {...fadeUp(0.1)}>
@@ -441,7 +441,7 @@ export default function Features() {
                 Szybkie poprawki od razu po audycie
               </h2>
               <p style={{ fontSize: 15.5, color: '#36394a', lineHeight: 1.7, marginBottom: 24 }}>
-                Do 7 gotowych poprawek wygenerowanych algorytmicznie. Każda z badge'em źródła i linkiem do wymiaru. Wiesz co poprawić zanim przeczytasz cały raport.
+                Do 7 gotowych poprawek wygenerowanych algorytmicznie. Każda z badge'em źródła i linkiem do wymiaru. Wiesz, co poprawić zanim przeczytasz cały raport.
               </p>
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {['Brakujące tabele, listy lub obrazki', 'Title/Meta za długie lub brak', 'Brakujące sygnały E-E-A-T', 'Niepokryte sub-zapytania AI Overview', 'BLUF - brak odpowiedzi w leadzie'].map(item => (
@@ -459,7 +459,7 @@ export default function Features() {
                 </div>
                 <div style={{ padding: '8px 0' }}>
                   {[
-                    { badge: 'Effort', badgeColor: '#CA8A04', text: 'Dodaj tabelę porównawczą - konkurencja używa w 7/10 artykułach' },
+                    { badge: 'Effort', badgeColor: '#CA8A04', text: 'Dodaj tabelę porównawczą - konkurencja używa w 7 z 10 artykułów' },
                     { badge: 'Title', badgeColor: '#0891b2', text: 'Skróć title do 60 znaków (obecnie 78)' },
                     { badge: 'EEAT', badgeColor: '#7c3aed', text: 'Dodaj datę aktualizacji i bio autora' },
                     { badge: 'Fan-Out', badgeColor: ACCENT, text: 'Pokryj sub-zapytanie "jak mierzyć efekty"' },

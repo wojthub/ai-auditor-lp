@@ -2,7 +2,7 @@
 
 Najważniejsze informacje w skrócie:
 
-- termin GEO wprowadził w 2023 roku zespół badaczy z Princeton University w pracy przyjętej na konferencję KDD 2024,
+- termin GEO wprowadził w 2023 roku zespół badaczy z Princeton University, Georgia Tech, Allen Institute for AI i IIT Delhi w pracy przyjętej na konferencję KDD 2024,
 - w tym badaniu dodanie cytatów, statystyk i odwołań do źródeł zwiększało widoczność strony w odpowiedziach AI **nawet o około 40%**,
 - upychanie słów kluczowych obniżało widoczność zamiast ją zwiększać,
 - najwięcej zyskiwały strony z niższych pozycji, a strona z 5. miejsca po dodaniu źródeł poprawiła wynik **o 115%**,

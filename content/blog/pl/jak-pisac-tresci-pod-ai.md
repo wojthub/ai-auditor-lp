@@ -101,7 +101,7 @@ Liczba bez jednostki i daty niewiele mówi, a liczba bez źródła budzi wątpli
 
 **Przed**
 
-> Dopłaty do pomp ciepła są wysokie.
+> Pompa ciepła z montażem sporo kosztuje.
 
 **Po**
 

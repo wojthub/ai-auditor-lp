@@ -2,7 +2,7 @@
 
 Key takeaways:
 
-- The term GEO was coined in 2023 by a team of researchers from Princeton University, in a paper accepted at the KDD 2024 conference.
+- The term GEO was coined in 2023 by a team of researchers from Princeton University, Georgia Tech, the Allen Institute for AI and IIT Delhi, in a paper accepted at the KDD 2024 conference.
 - In that study, adding quotations, statistics and source citations raised a page's visibility in AI answers **by up to about 40%**.
 - Keyword stuffing lowered visibility in AI answers instead of raising it.
 - Lower-ranked pages gained the most, and a page in 5th place improved its visibility **by 115%** after adding sources.

@@ -29,7 +29,7 @@ Aplikacja Gemini, AI Mode i AI Overviews korzystają z modeli Gemini i z indeksu
 |---|---|---|
 | Gdzie działa | gemini.google.com i aplikacja Gemini | wyszukiwarka Google |
 | Źródło informacji | wiedza z trenowania i wyniki wyszukiwania | indeks Google przez query fan-out |
-| Linki do stron | tylko w części odpowiedzi, w panelu „Źródła” | przy każdej odpowiedzi |
+| Linki do stron | tylko w części odpowiedzi, w panelu „Źródła” | prawie przy każdej odpowiedzi |
 | Ustawienie dla właściciela strony | token Google-Extended w robots.txt | ustawienie „Search generative AI” w Search Console |
 | Pomiar | testy pytań i ruch w GA4 | raport funkcji AI w Search Console |
 

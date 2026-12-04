@@ -140,7 +140,7 @@ export default function DimensionsContent() {
               11 Content Quality Dimensions
             </h1>
             <p style={{ fontSize: 17, color: '#36394a', lineHeight: 1.7, maxWidth: 680, margin: '0 auto 36px' }}>
-              The models behind ChatGPT and Google AI Overview evaluate content algorithmically. CitationOne translates those processes into 10 measurable dimensions that make up your Content Quality Score (CQS).
+              The models behind ChatGPT and Google AI Overview evaluate content algorithmically. CitationOne translates those processes into 11 measurable dimensions that make up your Content Quality Score (CQS).
             </p>
 
             {/* CQS box */}

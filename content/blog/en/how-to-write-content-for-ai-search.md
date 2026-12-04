@@ -101,7 +101,7 @@ A number without a unit or date says little, and a number without a source raise
 
 **Before**
 
-> Heat pump incentives are generous.
+> Installing a heat pump is expensive.
 
 **After**
 

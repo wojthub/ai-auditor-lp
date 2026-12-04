@@ -696,8 +696,8 @@ export const DIMENSIONS_PL: Record<string, DimensionData> = {
           caption: 'Jak liczy się rola w zdaniu',
           head: ['Rola głównej encji', 'Wartość'],
           rows: [
-            ['Wykonawca czynności („Bank udziela kredytu”)', 'pełna'],
-            ['Przedmiot czynności („Kredyt jest udzielany przez bank”)', 'połowiczna'],
+            ['Wykonawca czynności („Pompa ciepła obniża rachunki za ogrzewanie”)', 'pełna'],
+            ['Przedmiot czynności („Pompę ciepła montuje instalator”)', 'połowiczna'],
             ['Nieobecna w zdaniu', 'zerowa'],
           ],
         },
@@ -867,7 +867,7 @@ export const DIMENSIONS_PL: Record<string, DimensionData> = {
     howHeading: 'Jak liczymy E-E-A-T?',
     why: [
       'Silnik generatywny odpowiada za treść, której użytkownik nie zweryfikuje już kliknięciem w link. Dlatego przy wyborze źródła premiuje strony wskazujące autora, podstawę twierdzeń i datę ostatniej weryfikacji. Tekst anonimowy i pozbawiony źródeł stanowi ryzyko, którego model unika.',
-      'To jedyny wymiar, w którym poprawa nie wymaga przepisywania zdań. Biogram autora z kwalifikacjami, przypis do badania, data aktualizacji i dane kontaktowe to elementy obecne na stronie albo nieobecne - ocena zależy od ich uzupełnienia, nie od redakcji tekstu.',
+      'W tym wymiarze poprawa zwykle nie wymaga przepisywania zdań. Biogram autora z kwalifikacjami, przypis do badania, data aktualizacji i dane kontaktowe to elementy obecne na stronie albo nieobecne - ocena zależy od ich uzupełnienia, nie od redakcji tekstu.',
     ],
     how: {
       intro: [

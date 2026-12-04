@@ -29,7 +29,7 @@ The Gemini app, AI Mode and AI Overviews all use Gemini models and Google's inde
 |---|---|---|
 | Where it runs | gemini.google.com and the Gemini app | Google Search |
 | Source of information | Training knowledge and search results | Google's index through query fan-out |
-| Links to pages | Only in some answers, in the "Sources" panel | With every answer |
+| Links to pages | Only in some answers, in the "Sources" panel | With almost every answer |
 | Site owner setting | Google-Extended token in robots.txt | "Search generative AI" setting in Search Console |
 | Measurement | Prompt tests and traffic in GA4 | AI features report in Search Console |
 

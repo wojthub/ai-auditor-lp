@@ -110,7 +110,7 @@ export default function PricingContent() {
                 <span style={{
                   fontSize: 56, fontWeight: 700, color: '#0d0d12',
                   lineHeight: 1, letterSpacing: '-0.04em',
-                }}>€2.00</span>
+                }}>€2,00</span>
                 <span style={{ fontSize: 16, color: '#818898', fontWeight: 500 }}> / audyt</span>
               </div>
             </div>
@@ -146,9 +146,9 @@ export default function PricingContent() {
 
           <div className="bonus-tiers">
             {[
-              { amount: '€200', credits: 100, percent: 10, bonus: 10, total: 110, effective: '€1.82' },
-              { amount: '€400', credits: 200, percent: 20, bonus: 40, total: 240, effective: '€1.67' },
-              { amount: '€600', credits: 300, percent: 30, bonus: 90, total: 390, effective: '€1.54' },
+              { amount: '€200', credits: 100, percent: 10, bonus: 10, total: 110, effective: '€1,82' },
+              { amount: '€400', credits: 200, percent: 20, bonus: 40, total: 240, effective: '€1,67' },
+              { amount: '€600', credits: 300, percent: 30, bonus: 90, total: 390, effective: '€1,54' },
             ].map((tier) => (
               <div
                 key={tier.credits}

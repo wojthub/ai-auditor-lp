@@ -684,8 +684,8 @@ export const DIMENSIONS_EN: Record<string, DimensionData> = {
           caption: 'How a role counts in a sentence',
           head: ['Role of the central entity', 'Value'],
           rows: [
-            ['Actor (“The bank grants the loan”)', 'full'],
-            ['Object (“The loan is granted by the bank”)', 'half'],
+            ['Actor (“The heat pump lowers heating bills”)', 'full'],
+            ['Object (“An installer fits the heat pump”)', 'half'],
             ['Absent from the sentence', 'none'],
           ],
         },
@@ -949,7 +949,7 @@ export const DIMENSIONS_EN: Record<string, DimensionData> = {
     whyHeading: 'Why does E-E-A-T matter to AI models?',
     why: [
       'A generative engine answers for content the user will no longer verify by clicking a link. So when choosing a source it favours pages that state the author, the basis of their claims and the date of the last verification. Anonymous text without sources constitutes a risk the model avoids.',
-      'This is the one dimension where improving does not require rewriting sentences. An author bio with credentials, a citation to a study, an update date and contact details are elements either present on the page or absent - the score depends on supplying them, not on editing the text.',
+      'In this dimension, improving usually does not require rewriting sentences. An author bio with credentials, a citation to a study, an update date and contact details are elements either present on the page or absent - the score depends on supplying them, not on editing the text.',
     ],
     howHeading: 'How do we measure E-E-A-T?',
     how: {

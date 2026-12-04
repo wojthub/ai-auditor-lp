@@ -20,7 +20,7 @@ const faqs = [
   {
     question: 'How does the credit system and bulk audit work?',
     answer:
-      'We use a simple model: 1 credit = 1 full URL audit. Bulk intent analysis and keyword mapping for a sitemap of up to 200 URLs costs just 1 credit. You decide which pages to generate full reports for.',
+      'We use a simple model: 1 credit = 1 full URL audit. In a bulk audit, crawling, keyword mapping and the preview list are free. Credits are charged only after you confirm: 1 for each address you keep in the audit.',
   },
   {
     question: 'Do my credits have an expiration date?',
@@ -30,7 +30,7 @@ const faqs = [
   {
     question: 'How do I use the 3 free starter credits?',
     answer:
-      'Just sign up with Google or email. You instantly get 3 credits to run 3 full audits or analyze an entire sitemap. No card required.',
+      'Just sign up with Google or email. You instantly get 3 credits to run 3 full audits, in a bulk audit too. No card required.',
   },
 ];
 

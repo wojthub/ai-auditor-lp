@@ -275,8 +275,8 @@ export default function AffiliateContent() {
           <div className="aff-calc">
             {[
               { label: 'Klient kupuje 25 kredytów', order: '50 EUR', gain: '≈ 5 EUR' },
-              { label: 'Klient kupuje 100 kredytów', order: '182 EUR', gain: '≈ 18 EUR' },
-              { label: 'Klient kupuje 300 kredytów', order: '462 EUR', gain: '≈ 46 EUR' },
+              { label: 'Klient kupuje 110 kredytów', order: '200 EUR', gain: '≈ 20 EUR' },
+              { label: 'Klient kupuje 390 kredytów', order: '600 EUR', gain: '≈ 60 EUR' },
             ].map((row) => (
               <div
                 key={row.label}
@@ -296,7 +296,7 @@ export default function AffiliateContent() {
             ))}
           </div>
           <p style={{ fontSize: 13, color: '#818898', lineHeight: 1.6, marginTop: 16, marginBottom: 0 }}>
-            Kwoty przykładowe, zaokrąglone. Faktyczna prowizja liczy się od wartości netto
+            Kwoty przykładowe, liczone od cen z cennika (pakiety 110 i 390 kredytów zawierają kredyty gratis). Faktyczna prowizja liczy się od wartości netto
             konkretnego zamówienia i powtarza przy każdym kolejnym zakupie tej samej osoby.
           </p>
         </motion.div>

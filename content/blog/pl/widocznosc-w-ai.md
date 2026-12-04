@@ -79,7 +79,7 @@ Ruch z odpowiedzi AI sprawdzisz w Google Analytics 4 po **domenach źródła ode
 
 `chatgpt\.com|perplexity\.ai|copilot\.microsoft\.com|gemini\.google\.com|claude\.ai`
 
-Linki z ChatGPT często mają też w adresie parametr `utm_source=chatgpt.com`, który GA4 odczytuje jako źródło. OpenAI nie opisuje go w dokumentacji, więc traktuj go jako ułatwienie, a nie gwarancję. Część kliknięć z aplikacji mobilnych trafia do GA4 bez źródła i ląduje w ruchu bezpośrednim, więc **GA4 pokazuje dolną granicę ruchu z AI**.
+Linki z ChatGPT często mają też w adresie parametr `utm_source=chatgpt.com`, który GA4 odczytuje jako źródło. Według FAQ OpenAI dla wydawców ChatGPT dodaje ten parametr do swoich odnośników. Część kliknięć z aplikacji mobilnych trafia do GA4 bez źródła i ląduje w ruchu bezpośrednim, więc **GA4 pokazuje dolną granicę ruchu z AI**.
 
 Z Google jest inaczej, bo ruch z AI Overviews i AI Mode wydziela tylko Search Console:
 
@@ -180,5 +180,6 @@ Cytowanie to link do Twojej strony w źródłach odpowiedzi AI, który może prz
 - pomoc Search Console, [Generative AI performance report (Search)](https://support.google.com/webmasters/answer/16984139), dostęp 2026-12-04,
 - Bing Webmaster Blog, [Introducing AI Performance in Bing Webmaster Tools Public Preview](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/), 10 lutego 2026, dostęp 2026-11-25,
 - OpenAI, [Overview of OpenAI Crawlers](https://developers.openai.com/api/docs/bots), dostęp 2026-11-25,
+- OpenAI Help Center, [Publishers and developers FAQ](https://help.openai.com/en/articles/12627856), dostęp 2026-12-04,
 - Perplexity, [Perplexity Crawlers](https://docs.perplexity.ai/guides/bots), dostęp 2026-11-25,
 - CitationOne, analiza 366 polskich fraz z audytów, źródła odpowiedzi ChatGPT, Google AI Mode i AI Overviews, 28.10-25.11.2026.
