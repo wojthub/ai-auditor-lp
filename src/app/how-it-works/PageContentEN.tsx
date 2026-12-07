@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import HeroBackdrop from '@/components/HeroBackdrop';
+import Journey from '@/components/Journey';
 import { APP_URL } from '@/lib/appUrl';
 
 const ACCENT = '#0b7983';
@@ -451,62 +452,7 @@ export default function PageContentEN() {
         </div>
       </section>
 
-      {/* 3 STEPS */}
-      <section style={{ background: '#f8fafb', padding: '90px 0' }}>
-        <div style={{ maxWidth: 1024, margin: '0 auto', paddingLeft: 24, paddingRight: 24 }}>
-          <motion.div {...fadeUp()} style={{ textAlign: 'center', marginBottom: 52 }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginBottom: 18 }}>
-              <div style={{ width: 20, height: 2, background: '#0b7983', borderRadius: 1 }} />
-              <span style={{ fontSize: 11, fontWeight: 600, color: '#818898', textTransform: 'uppercase', letterSpacing: '0.08em' }}>3 steps</span>
-              <div style={{ width: 20, height: 2, background: '#0b7983', borderRadius: 1 }} />
-            </div>
-            <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.2rem)', fontWeight: 700, color: '#0d0d12', letterSpacing: '-0.025em', margin: 0 }}>
-              From pasted text to ready guidelines in 5 minutes
-            </h2>
-          </motion.div>
-          <div className="steps-grid">
-            {[
-              {
-                n: '01', color: '#e07a4a',
-                title: 'Enter your data',
-                body: 'Paste a link to an already published article or a draft you plan to add to the site. Type in the keyword you want to win citations for in AI answers.',
-              },
-              {
-                n: '02', color: '#0b7983',
-                title: 'The algorithm analyzes your competition in Google and AI answers',
-                body: 'In under 5 minutes CitationOne fetches and analyzes your content. At the same time it inspects the 10 top-ranking competitor pages and asks ChatGPT and Google AI Mode about the same phrase to see which sources these models name. The tool compares your material with the market leaders across 11 quality dimensions, E-E-A-T signals included.',
-              },
-              {
-                n: '03', color: '#c47a2a',
-                title: 'Receive a ready Before / After list',
-                body: 'The system generates a complete report. You don\'t get generic advice - you get a precise action plan. The tool points to specific paragraphs to fix and gives ready structural guidelines for your editors.',
-              },
-            ].map((step, i) => (
-              <motion.div
-                key={step.n}
-                {...fadeUp(i * 0.13)}
-                whileHover={{ y: -4, boxShadow: '0 8px 32px rgba(0,0,0,0.07)', transition: { type: 'spring', stiffness: 400, damping: 25 } }}
-                style={{ background: '#ffffff', border: '1px solid #dfe1e7', borderRadius: 10, padding: '28px 24px', display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}
-              >
-                <div style={{
-                  fontSize: 'clamp(1.6rem, 2.5vw, 2.2rem)',
-                  fontWeight: 800,
-                  color: step.color,
-                  letterSpacing: '-0.04em',
-                  lineHeight: 1,
-                  marginBottom: 20,
-                }}>
-                  {step.n}
-                </div>
-                <h3 style={{ fontSize: 17, fontWeight: 600, color: '#0d0d12', letterSpacing: '-0.02em', lineHeight: 1.3, marginBottom: 10 }}>
-                  {step.title}
-                </h3>
-                <p style={{ fontSize: 14, color: '#36394a', lineHeight: 1.65, margin: 0 }}>{step.body}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Journey lang="en" surface />
 
       {/* 11 DIMENSIONS */}
       <section style={{ background: '#ffffff', padding: '90px 0' }}>
@@ -837,11 +783,6 @@ export default function PageContentEN() {
       </section>
 
       <style>{`
-        .steps-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 16px;
-        }
         .dims-grid {
           display: grid;
           grid-template-columns: repeat(2, 1fr);
@@ -856,7 +797,6 @@ export default function PageContentEN() {
         .feat-grid-reverse > *:first-child { order: 1; }
         .feat-grid-reverse > *:last-child  { order: 0; }
         @media (max-width: 768px) {
-          .steps-grid { grid-template-columns: 1fr; gap: 14px; }
           .dims-grid  { grid-template-columns: 1fr; }
           .feat-grid  { grid-template-columns: 1fr; gap: 36px; }
           .feat-grid-reverse > * { order: unset !important; }

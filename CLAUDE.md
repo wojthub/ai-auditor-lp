@@ -142,7 +142,7 @@ ai-auditor-lp/
 │       ├── CqsScoreCard.tsx     # Shared - kafelek CQS (Problem na HP + /pl/wymiary i /dimensions)
 │       ├── Problem.tsx
 │       ├── Solution.tsx         # NIEUŻYWANA na HP
-│       ├── HowItWorks.tsx
+│       ├── Journey.tsx          # Shared (prop `lang`) - sekcja „Jak to działa” na HP + JourneySteps (kliencki) / JourneyMockups
 │       ├── Features.tsx         # 5 sekcji PL - NIEUŻYWANA na HP
 │       ├── BrandMorph.tsx      # Shared - animowane logo CitationNone?→CitationOne (typing effect)
 │       ├── ForWho.tsx
@@ -156,7 +156,6 @@ ai-auditor-lp/
 │       ├── ReportExample.tsx    # UKRYTA
 │       ├── FAQ.tsx              # na HP (PL); EN: en/FAQEN.tsx
 │       ├── DimensionsTeaser.tsx # na HP; EN: en/DimensionsTeaserEN.tsx
-│       ├── ReportSection.tsx    # na HP; EN: en/ReportSectionEN.tsx
 │       └── en/                  # EN komponenty
 │           ├── NavbarEN.tsx     # EN Navbar - switcher PL → /pl
 │           ├── HeroEN.tsx
@@ -164,7 +163,6 @@ ai-auditor-lp/
 │           ├── ShowcaseEN.tsx    # Mockup panelu (sam mockup, bez copy) - na HP
 │           ├── ProblemEN.tsx
 │           ├── SolutionEN.tsx    # NIEUŻYWANA na HP
-│           ├── HowItWorksEN.tsx
 │           ├── FeaturesEN.tsx    # NIEUŻYWANA na HP
 │           ├── ForWhoEN.tsx
 │           ├── AuthorSectionEN.tsx # Karta autora (foto + bio + LinkedIn) - na HP, po FAQ
@@ -316,10 +314,12 @@ Notatki poniżej opisują wcześniejszy etap („Zrób audyt" → `/login`) i zo
 ### Kolejność sekcji HP (identyczna EN i PL)
 
 ```
-Navbar → Hero → Showcase → StatsBand → Problem → HowItWorks → BulkAudit → TechLogos → DimensionsTeaser → ReportSection → ForWho → FAQ → AuthorSection → ClosingCta → Footer
+Navbar → Hero → Showcase → StatsBand → Problem → Journey → BulkAudit → TechLogos → DimensionsTeaser → ForWho → FAQ → AuthorSection → ClosingCta → Footer
 
-**BulkAudit stoi zaraz po HowItWorks** (przeniesiony z pozycji 8 dnia 2026-09-20): skala jest częścią odpowiedzi na „jak to działa", a nie dodatkiem na końcu strony. Hero i krok 01 obiecują trzy wejścia (link, lista URL-i, sitemapa) plus API, więc sekcja o audycie masowym musi stać tam, gdzie czytelnik o nie pyta.
+**BulkAudit stoi zaraz po sekcji „Jak to działa” (Journey)** (przeniesiony z pozycji 8 dnia 2026-09-20): skala jest częścią odpowiedzi na „jak to działa", a nie dodatkiem na końcu strony. Hero i krok 1 osi obiecują trzy wejścia (link, lista URL-i, sitemapa) plus API, więc sekcja o audycie masowym musi stać tam, gdzie czytelnik o nie pyta.
 ```
+
+**Journey** ([Journey.tsx](src/components/Journey.tsx), od 2026-12-07; zastąpił 3 karty HowItWorks) - lista 5 kroków + jeden ekran panelu: 01 Adres i fraza → 02 Benchmark Top 10 i odpowiedzi AI → 03 Raport Przed i Po → 04 Wdrażasz poprawki (klient sam nanosi teksty Przed i Po, podgląd zmian jako dodatek) → 05 Wynik po wdrożeniu (pomiar CQS + odświeżenie audytu po publikacji). Numery 01-03 w kolorze akcentu, 04-05 pomarańczowe (`#e07a4a`). Po lewej lista (aktywny krok rozwinięty: opis + chipy), po prawej ramka przeglądarki z makietą aktywnego kroku ([JourneyMockups.tsx](src/components/JourneyMockups.tsx), HTML/CSS, liczby przykładowe, podpis „Przykład”; tam też `MOCK_CSS`). [JourneySteps.tsx](src/components/JourneySteps.tsx) (kliencki) przełącza kroki co 6,5 s, gdy sekcja jest na ekranie, z paskiem postępu pod aktywnym krokiem; pierwsze kliknięcie wyłącza autoodtwarzanie na stałe, przy `prefers-reduced-motion` nie startuje. Makiety idą z serwera jako elementy (`mocks`), panele leżą w jednej komórce siatki, więc ramka ma stałą wysokość. Poniżej 960 px ramka znika, a każdy krok jest rozwinięty z własną makietą. Na końcu przycisk rejestracji „Wygeneruj raport w 5 minut”. Kotwice `#jak-dziala` / `#how-it-works` bez zmian. **Pierwsza wersja (oś z kropkami, znaczniki Ty/My, formularz) była za blisko sekcji z ogarnijseo.pl i została odrzucona przez usera** - nie wracać do tego układu ani tekstów. Fakty w krokach sprawdzone z aplikacją 2026-12-07 (etapy `wizard.*`, 1 kredyt za wdrożenie, pomiar CQS po wdrożeniu bez kredytu); wtyczki WordPress celowo nie wymieniamy. **Kosztów w kredytach przy wdrożeniu i odświeżeniu audytu nie podajemy** (decyzja usera 2026-12-07), czasu przy kroku 01 też nie; w kroku 01 jest informacja, że frazę system może dobrać sam.
 
 Pliki: PL [page.tsx](src/app/pl/page.tsx), EN [page.tsx](src/app/page.tsx) (komponenty EN w `src/components/en/*EN.tsx`).
 
@@ -362,7 +362,7 @@ Na ekranie leżą **trzy slajdy** (od 2026-09-04) w kolejności pracy z audytem:
 
 **Problem** ([Problem.tsx](src/components/Problem.tsx) / [en/ProblemEN.tsx](src/components/en/ProblemEN.tsx)) - „Jak AI ocenia Twoje treści?" / „How does AI rate your content?". Układ 2-kolumnowy (stack <768px, kolumny wyśrodkowane w pionie): lewa = label „Problem" + h2 + **kafelek CQS**, prawa = akapit. Nagłówek jest w skali `clamp(1.75rem, 3.4vw, 2.25rem)` - większy rozmiar rozpychał lewą kolumnę i kafelek wypadał poniżej akapitu. Kafelek to [CqsScoreCard.tsx](src/components/CqsScoreCard.tsx) z propem `compact` (niższe paddingi, wynik 30px zamiast 36px) i stopką: `avgLabel` („Średnia TOP 10: 40") + `link` „Zobacz konkurentów" → `/login`, bo listy konkurentów na LP nie ma i widać ją dopiero w raporcie. Bez `avgLabel`/`link` karta renderuje się jak na `/pl/wymiary` i `/dimensions`. Badge to `ŚREDNI` / `AVERAGE` - ta sama skala co `scoreStatus.warn` w aplikacji (dawne „UWAGA" czytało się jak ostrzeżenie systemowe). Niżej osobna sekcja z animacją `WordCycle` („CitatioNone?" → „CitationOne") i CTA.
 
-**ReportSection** ([ReportSection.tsx](src/components/ReportSection.tsx) / [en/ReportSectionEN.tsx](src/components/en/ReportSectionEN.tsx)) - "Dane gotowe do wdrożenia". Układ 2-kolumnowy (stack <900px): lewa = label + h2 + opis + 3 punkty (Raport PDF / Audyt Schema / Historia rewizji) + CTA "Zobacz przykładowy raport"/"View sample report" (otwiera udostępniony raport online w nowej karcie, `target="_blank"`); prawa = podgląd raportu w papierowej ramce (cień, połysk, zanikanie ku dołowi przez `maskImage`, perspektywa, hover-zoom), też klikalny → raport. Linki **ustawia admin w aplikacji**, nie kod: `useReportUrl` ([src/lib/useReportUrl.ts](src/lib/useReportUrl.ts)) dociąga je w runtime z `app.citationone.com/api/public/lp-links` (przez współdzielone `fetchLpSettings` z [src/lib/lpSettings.ts](src/lib/lpSettings.ts) - jedno zapytanie na odsłonę dla wszystkich sekcji) (w aplikacji: zakładka admina `/admin/lp`, klucze `LP_REPORT_URL_PL` / `LP_REPORT_URL_EN`). Stałe `REPORT_URL_FALLBACK` w obu komponentach to wartość domyślna wypalona w HTML — zostaje, gdy aplikacja nie odpowie, pole jest puste albo odpowiedź nie wygląda jak link `…/share/…`. **LP jest statyczne, więc panelu logowania tu nie postawimy** — `citationone.com/admin` to 301 do panelu aplikacji (`public/_redirects`). Podgląd: `public/report-preview.png` (screenshot udostępnionego raportu web - score'y, profil wymiarów, Quick Wins).
+**ReportSection** (sekcja „Przykładowy raport” / „Dane gotowe do wdrożenia”) - **usunięta z HP 2026-12-07 na prośbę usera**: przykładowy raport pokazuje już interaktywny raport w Showcase. Razem z nią zniknęły komponenty `ReportSection.tsx` / `en/ReportSectionEN.tsx` i grafiki `public/report-preview{,-en}.{webp,png}` (do odzyskania z historii git). Link do raportu z `/admin/lp` (`LP_REPORT_URL_PL/EN`) zasila teraz tylko Showcase.
 
 **NoticeBar** ([NoticeBar.tsx](src/components/NoticeBar.tsx)) - pasek komunikatu nad navbarem PL i EN (wywołanie w `Navbar.tsx` i `en/NavbarEN.tsx`). Treść **ustawia admin w aplikacji** (`/admin/lp`, karta „Pasek komunikatu na citationone.com”, klucze `LP_NOTICE_TEXT_PL/EN`, opcjonalnie `LP_NOTICE_LINK_PL/EN` i `LP_NOTICE_LINK_LABEL_PL/EN`), strona czyta ją z pola `notice` w `lp-links` przez `fetchLpSettings`. Pasek idzie na stronę tylko przy zaznaczonym checkboxie „Pokazuj pasek na stronie” (`LP_NOTICE_ENABLED`; odznaczenie zostawia treść). Pusty tekst = brak paska w tym języku. **Celowo bez fallbacku w kodzie** - przy błędzie endpointu pasek się nie pokazuje, zamiast pokazać nieaktualny komunikat. Pasek pojawia się po odpowiedzi i przesuwa stronę w dół o swoją wysokość. Komponent zostaje w kodzie na stałe; wyłączenie paska = odznaczenie checkboxa w panelu.
 
@@ -391,7 +391,7 @@ Na ekranie leżą **trzy slajdy** (od 2026-09-04) w kolejności pracy z audytem:
 ### Kolejność sekcji /how-it-works i /pl/jak-to-dziala
 
 ```
-Navbar → 3 kroki → CQS → 11 wymiarów → Benchmark → Before/After → AI Overview → Graf wiedzy → Eksport → Quick Wins → Schema.org Audit → Information Gain → CTA → Footer
+Navbar → Journey (5 kroków, ta sama sekcja co na HP, prop `surface` = szare tło) → CQS → 11 wymiarów → Benchmark → Before/After → AI Overview → Graf wiedzy → Eksport → Quick Wins → Schema.org Audit → Information Gain → CTA → Footer
 ```
 
 Schema.org Audit i Information Gain tylko na podstronach (nie na HP).
@@ -724,9 +724,9 @@ Pomiar: Lighthouse mobile (dławienie 4G + 4× CPU) na zbudowanym eksporcie, zew
 - **Animacje wejścia powyżej linii zgięcia robi CSS, nie framer-motion** (`.hero-rise` w globals.css, `deck-rise` w `ShowcaseDeck`). Animacja z JS rusza dopiero po hydracji, która na telefonie blokuje wątek na kilka sekund - gotowy HTML i obrazek czekały na nią z `opacity: 0`.
 - **Slajd startowy talii musi być widoczny już w HTML-u** (`translate` do pierwszego pomiaru, patrz Showcase). To była główna przyczyna: zamiana animacji na CSS bez tej poprawki nie zmieniła LCP.
 - Wjazd mockupu skrócony 2026-10-18: opóźnienie 0,3 s + 0,8 s animacji (było 1 s + 0,9 s).
-- **Obrazy:** WebP dla zrzutów mobilnych (near-lossless), logotypy w `public/logos/*.webp` w 2× wyświetlanej wysokości (Gemini PNG ważył 103 KB przy 24 px), `report-preview.webp`; obrazy poniżej zgięcia `loading="lazy"`. Wszystkie logotypy są WebP (od 2026-11-03, także `dataforseo-logo.webp`, choć wyszedł o ~0,7 KB cięższy od PNG - jeden format).
+- **Obrazy:** WebP dla zrzutów mobilnych (near-lossless), logotypy w `public/logos/*.webp` w 2× wyświetlanej wysokości (Gemini PNG ważył 103 KB przy 24 px); obrazy poniżej zgięcia `loading="lazy"`. Wszystkie logotypy są WebP (od 2026-11-03, także `dataforseo-logo.webp`, choć wyszedł o ~0,7 KB cięższy od PNG - jeden format).
 - **Pojawianie przy przewijaniu robi CSS** (od 2026-10-18): klasa `reveal` + `revealStyle({ y, duration, delay, scale })` z [lib/reveal.ts](src/lib/reveal.ts), a jeden [RevealObserver](src/components/RevealObserver.tsx) w root layoucie dokleja `is-visible` (IntersectionObserver, raz, margines -60 px, ponowny skan po zmianie ścieżki). Przesunięcie i skala idą przez osobne właściwości `translate`/`scale`, więc `transform` zostaje wolny dla efektów najechania. Najechanie: `.card-lift` (karta w górę + cień) i `.btn-pop` (przycisk-link 1.03/0.97) w globals.css. Bez JS `.reveal` odsłania reguła w `<noscript>` layoutu.
-- **Sekcje HP bez własnego stanu są komponentami serwerowymi** (PL i EN): Problem, HowItWorks, BulkAudit, TechLogos, DimensionsTeaser, ForWho, FAQ, AuthorSection, ClosingCta. Interaktywne kawałki wydzielone: [WordCycle](src/components/WordCycle.tsx) (napis w Problem), [FAQItem](src/components/FAQItem.tsx) (akordeon). Klienckie zostają StatsBand (pobiera liczby) i ReportSection (link z ustawień). Nowa sekcja: **nie** `motion.div whileInView`, tylko `className="reveal"` + `revealStyle`. **Pułapka:** `RevealObserver` skanuje dokument tylko po montażu i zmianie ścieżki - `.reveal` w treści dorenderowanej później po stronie klienta (warunek, stan, fetch) nigdy nie dostanie `is-visible` i zostanie niewidoczny. Tam animuj inaczej albo dołóż `MutationObserver`.
+- **Sekcje HP bez własnego stanu są komponentami serwerowymi** (PL i EN): Problem, Journey (przełączanie kroków w klienckim JourneySteps), BulkAudit, TechLogos, DimensionsTeaser, ForWho, FAQ, AuthorSection, ClosingCta. Interaktywne kawałki wydzielone: [WordCycle](src/components/WordCycle.tsx) (napis w Problem), [FAQItem](src/components/FAQItem.tsx) (akordeon). Kliencki zostaje StatsBand (pobiera liczby). Nowa sekcja: **nie** `motion.div whileInView`, tylko `className="reveal"` + `revealStyle`. **Pułapka:** `RevealObserver` skanuje dokument tylko po montażu i zmianie ścieżki - `.reveal` w treści dorenderowanej później po stronie klienta (warunek, stan, fetch) nigdy nie dostanie `is-visible` i zostanie niewidoczny. Tam animuj inaczej albo dołóż `MutationObserver`.
 - Efekt: kod strony `/pl` 13,8 → 6,6 kB, TBT EN ~960 → ~630 ms; na PL zmiana w szumie pomiaru. Pełnostronicowy zrzut przed/po identyczny.
 - **Zostaje do zrobienia:** framer-motion nadal ładuje się na HP (chunk ~37 KB, ~1-2 s pracy wątku przy 4× CPU) przez `ShowcaseDeck` (drag, podpis), `HeroNodes`, `WordCycle`, `FAQItem` i przycisk w Hero. Usunięcie go z tych pięciu miejsc to następny krok. Około 1,8 s „Layout" rozkłada się na całą stronę - eksperyment z wyłączaniem HeroNodes, filtrów, maski, siatki kropek, BrandMorph i animacji nie wskazał jednego winowajcy.
 - **Jak mierzyć:** `NEXT_DIST_DIR=.next-build npm run build` zapisuje eksport do `.next-build/`, NIE do `out/` - serwuj ten katalog. Symulowane LCP Lighthouse (Lantern) słabo oddaje tę zmianę; patrz `observedLargestContentfulPaint` w `audits.metrics`.
@@ -734,7 +734,7 @@ Pomiar: Lighthouse mobile (dławienie 4G + 4× CPU) na zbudowanym eksporcie, zew
 ## RWD / Mobile
 
 - **Viewport:** `export const viewport` w [layout.tsx](src/app/layout.tsx) (`width: device-width, initialScale: 1, maximumScale: 5`). PL layout dziedziczy z root.
-- **Breakpointy:** **820px Navbar**, 900px HowItWorks (3 kroki z connectorami), 768px pozostałe gridy.
+- **Breakpointy:** **820px Navbar**, 960px Journey (lista + ramka, poniżej kroki z makietą pod opisem), 768px pozostałe gridy.
   Historia progu: `sm:` → `md:` przy 5. pozycji („API"), a przy „Audycie masowym" (2026-08-26) klasa
   Tailwinda przestała wystarczać — pasek zmieściłby się dopiero od 820px, więc **własna reguła**
   `@media (max-width: 819px)` chowa `.nav-desktop` i wymusza `.nav-burger` / `.nav-mobile-panel`
@@ -768,7 +768,7 @@ Pomiar: Lighthouse mobile (dławienie 4G + 4× CPU) na zbudowanym eksporcie, zew
   grupy (stany `auditOpen` i `toolsOpen`) — inaczej menu otwierałoby się na kilkanaście pozycji.
 - **Navbar:** hamburger + panel, auto-close, full-width CTA. `.nav-cta` ma `min-height: 44px` (touch target tablet/mobile).
 - **Hero button:** `min-height: 44`, bez `whiteSpace: nowrap` (uniknięcie overflow <360px). Input+button stack na <580px.
-- **Gridy responsive:** dims 3→2→1, ba 2→1, feat 2→1, howitworks 5→1 (≤900px), problem/forwho 3→1.
+- **Gridy responsive:** dims 3→2→1, ba 2→1, feat 2→1, problem/forwho 3→1.
 - **Section padding mobile:** globalna reguła w [globals.css](src/app/globals.css) - sekcje z inline `padding: 90px 0` → `padding: 48px 0 !important` na ≤640px (overrides przez attribute selector `section[style*="padding: 90px 0"]`).
 - **FAQ button:** `minHeight: 44` (touch target).
 - **Solution card:** 80%→100% na mobile, score font 40→32px, **radar ukryty na mobile** (`.sol-radar-wrap { display: none }` na <=768px - widoczny w Hero, nie powtarza się).

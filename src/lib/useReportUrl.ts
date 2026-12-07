@@ -16,8 +16,8 @@ import { fetchLpSettings } from './lpSettings';
 const SHARE_PREFIX = 'https://app.citationone.com/share/';
 
 /**
- * Wartości domyślne wypalone w HTML - te same dla przycisku „Zobacz przykładowy raport”
- * (ReportSection) i interaktywnego raportu w ramce (Showcase).
+ * Wartości domyślne wypalone w HTML dla interaktywnego raportu w ramce (Showcase)
+ * i linku „Otwórz w nowej karcie” pod nim.
  */
 export const REPORT_URL_FALLBACK = {
   pl: 'https://app.citationone.com/share/AsJEcYwZUG2pzJfkebIyYSCR?lang=pl',

@@ -7,9 +7,8 @@ import StatsBand from '@/components/StatsBand';
 import Testimonials from '@/components/Testimonials';
 import { getTestimonialsAtBuild, testimonialsFor } from '@/lib/testimonials';
 import Problem from '@/components/Problem';
-import HowItWorks from '@/components/HowItWorks';
+import Journey from '@/components/Journey';
 import DimensionsTeaser from '@/components/DimensionsTeaser';
-import ReportSection from '@/components/ReportSection';
 import BulkAudit from '@/components/BulkAudit';
 import ForWho from '@/components/ForWho';
 import FAQ from '@/components/FAQ';
@@ -30,11 +29,10 @@ export default async function PlLandingPage() {
       <Testimonials lang="pl" initial={testimonials} />
       <StatsBand lang="pl" />
       <Problem />
-      <HowItWorks />
+      <Journey lang="pl" />
       <BulkAudit />
       <TechLogos />
       <DimensionsTeaser />
-      <ReportSection />
       <ForWho />
       <FAQ />
       <AuthorSection />
